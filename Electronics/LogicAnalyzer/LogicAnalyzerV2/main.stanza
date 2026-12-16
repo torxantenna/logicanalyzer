@@ -8,7 +8,15 @@ defpackage main :
   import helpers
 
 ; Define the shape/size of the board
-val board-shape = RoundedRectangle(55.5, 65.0, 0.25)
+; Height grew from 65.0 to 71.0 mm so the level shifters can sit 8.5 mm apart
+; (was 7.36 mm), leaving room for 0805 decoupling caps between them.
+val board-width = 55.5
+val board-height = 71.0
+val board-shape = RoundedRectangle(board-width, board-height, 0.25)
+
+; Case size for generic passives (resistors, decoupling caps).
+; 0805 makes them easy to hand solder.
+val passive-case = "0805"
 
 pcb-routing-structure data-line :
   name = "Capture data line"
@@ -65,8 +73,8 @@ pcb-module logic-analyzer :
   inst D1 : database-part(["mpn" => "LL4148", "manufacturer" => "MDD（Microdiode Electronics）"])
 
   ;Resistors
-  inst r1 : chip-resistor(8.2e3)
-  inst r2 : chip-resistor(100.0e3)
+  inst r1 : chip-resistor(["resistance" => 8.2e3, "case" => passive-case])
+  inst r2 : chip-resistor(["resistance" => 100.0e3, "case" => passive-case])
 
   ;VREF nets
   net VREF (shifters[0].VCCA, shifters[1].VCCA, shifters[2].VCCA, shifters[3].VCCA, shifters[4].VCCA, shifters[5].VCCA, J1.p[2])
@@ -94,8 +102,8 @@ pcb-module logic-analyzer :
   ; Decoupling caps
   for i in 0 to 6 :
     println("Creating decoupling caps for shifter %_" % [i])
-    bypass-cap-strap(shifters[i].VCCA, gnd, 100.0e-9)
-    bypass-cap-strap(shifters[i].VCCB, gnd, 100.0e-9)  
+    bypass-cap-strap(shifters[i].VCCA, gnd, ["capacitance" => 100.0e-9, "case" => passive-case])
+    bypass-cap-strap(shifters[i].VCCB, gnd, ["capacitance" => 100.0e-9, "case" => passive-case])
 
 
   val signal-skew = TimingDifferenceConstraint(0.0 +/- 50.0e-12) ;50 picosec
@@ -162,8 +170,8 @@ pcb-module logic-analyzer :
       ) = signal-skew
 
   geom(GND) :
-     copper-pour(LayerIndex(0), isolate = 0.1) = RoundedRectangle(57.0, 65.0, 0.25)
-     copper-pour(LayerIndex(3), isolate = 0.1) = RoundedRectangle(57.0, 65.0, 0.25)
+     copper-pour(LayerIndex(0), isolate = 0.1) = RoundedRectangle(board-width + 1.5, board-height, 0.25)
+     copper-pour(LayerIndex(3), isolate = 0.1) = RoundedRectangle(board-width + 1.5, board-height, 0.25)
 
   ocdb/utils/checks/check-design(self)
 
