@@ -32,15 +32,19 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
   0.13 mm tracks with 0.15 mm clearance. JITX specified 0.1 mm, but the 0.15 mm
   board minimum always overrode it. Everything else is `Default`: 0.13 mm tracks,
   0.15 mm clearance, 0.6/0.3 mm vias.
-- **Timing match:** each data line must be within ±50 ps of a reference line
-  in its group (DIN13 for inputs, DOUT13 for outputs). That is the original JITX
-  `timing-difference` constraint. KiCad 8 has no time-based rules, so
-  `LogicAnalyzerV2.kicad_dru` turns it into a length window of reference length
-  ±9.5 mm, using 0.19 mm/ps:
-  - DIN: 10.66–29.66 mm
-  - DOUT: 23.92–42.92 mm
+- **Channel timing:** run `scripts/check_channel_skew.py` (needs KiCad 8+ for
+  `kicad-cli`). For each of the 24 channels it adds the DIN track (J2 → shifter)
+  and the DOUT track (shifter → Pico), using lengths measured by KiCad, and checks
+  that every channel is within ±50 ps of the middle of the group, i.e. a spread of
+  at most 100 ps at 0.19 mm/ps. Change the budget with `--budget-ps`. KiCad's
+  rule language can't add two nets' lengths, so this isn't a DRC rule.
 
-  These windows are fixed numbers. If DIN13 or DOUT13 is rerouted, recompute them.
+  This takes the place of the JITX `timing-difference` constraints, which limited
+  DIN and DOUT separately, each line within 50 ps of DIN13 or DOUT13.
+
+  For scale, at 400 MS/s a sample is 2.5 ns. The TXU0104 datasheet (SCES937B)
+  allows up to 3 ns output skew between channels of one chip for 5 V → 3.3 V, and
+  0.5–10 ns propagation delay, with no limit on the difference between chips.
 
 ### Not carried over from JITX
 
@@ -53,7 +57,8 @@ KiCad has no equivalent for these, so they were dropped:
 
 ## History
 
-The board was first described in JITX (Stanza code), exported to KiCad, and
-finished by hand in KiCad. In December 2026 the JITX sources were removed and
+The board was first described in JITX (Stanza code), then placed and routed by
+hand in JITX's board editor, and exported to KiCad. KiCad was only used for
+finishing touches: mounting holes, logo, and small track fixes. In December 2026 the JITX sources were removed and
 the KiCad project became the only source of truth. The old JITX code is still
 in the git history, before the commit that removed it.
