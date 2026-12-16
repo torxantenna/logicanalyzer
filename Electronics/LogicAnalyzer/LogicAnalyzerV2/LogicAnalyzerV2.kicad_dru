@@ -3,8 +3,9 @@
 # Ported from the original JITX design (main.stanza).
 #
 # JITX "data-line" routing structure (outer layers): 0.13 mm track, 0.1 mm clearance.
-#   -> net classes DataIn (/DIN*) and DataOut (/DOUT*) in the project settings.
-#   Note: the board-wide minimum clearance (0.15 mm) still applies on top of this.
+#   -> net classes DataIn (/DIN*) and DataOut (/DOUT*) in the project settings,
+#      with 0.13 mm track and 0.15 mm clearance: the 0.1 mm JITX clearance was
+#      always overridden by the 0.15 mm board minimum, so 0.15 mm is kept.
 #
 # JITX timing-difference: every data line must arrive within 0 +/- 50 ps of one
 # reference line in its group:

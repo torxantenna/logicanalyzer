@@ -25,8 +25,9 @@ else is bundled with the project.
 ## Design rules
 
 - **Net classes:** the `DataIn` (`/DIN*`) and `DataOut` (`/DOUT*`) classes use
-  0.13 mm tracks with 0.1 mm clearance. Everything else is `Default`: 0.13 mm
-  tracks, 0.15 mm clearance, 0.6/0.3 mm vias.
+  0.13 mm tracks with 0.15 mm clearance. JITX specified 0.1 mm, but the 0.15 mm
+  board minimum always overrode it. Everything else is `Default`: 0.13 mm tracks,
+  0.15 mm clearance, 0.6/0.3 mm vias.
 - **Timing match:** each data line must be within ±50 ps of a reference line
   in its group (DIN13 for inputs, DOUT13 for outputs). That is the original JITX
   `timing-difference` constraint. KiCad 8 has no time-based rules, so
