@@ -1,13 +1,29 @@
 (version 1)
 
-# Carried over from the original JITX design: within each group, every data line
-# must be within 50 ps of the others. At the 0.19 mm/ps propagation velocity used
-# for the data lines, 50 ps corresponds to 9.5 mm of track length.
+# Ported from the original JITX design (main.stanza).
+#
+# JITX "data-line" routing structure (outer layers): 0.13 mm track, 0.1 mm clearance.
+#   -> net classes DataIn (/DIN*) and DataOut (/DOUT*) in the project settings.
+#   Note: the board-wide minimum clearance (0.15 mm) still applies on top of this.
+#
+# JITX timing-difference: every data line must arrive within 0 +/- 50 ps of one
+# reference line in its group:
+#   DIN  lines vs. DIN13  (shifter input -> J2 pin 10)
+#   DOUT lines vs. DOUT13 (shifter output -> Pico GP14)
+# KiCad 8 has no time-based constraints, so this is expressed as length, using the
+# JITX propagation velocity of 0.19 mm/ps: 50 ps = 9.5 mm.
+#
+# KiCad's "skew" constraint measures each net against the group *average*, not a
+# chosen reference net, so it is not equivalent. Instead each group gets a length
+# window of reference length +/- 9.5 mm, with the reference lengths as routed:
+#   DIN13  = 20.16 mm  ->  10.66 .. 29.66 mm
+#   DOUT13 = 33.42 mm  ->  23.92 .. 42.92 mm
+# If DIN13 or DOUT13 is rerouted, recompute these windows.
 
-(rule "DIN length skew"
+(rule "DIN timing vs DIN13 (50 ps)"
 	(condition "A.NetClass == 'DataIn'")
-	(constraint skew (max 9.5mm)))
+	(constraint length (min 10.66mm) (max 29.66mm)))
 
-(rule "DOUT length skew"
+(rule "DOUT timing vs DOUT13 (50 ps)"
 	(condition "A.NetClass == 'DataOut'")
-	(constraint skew (max 9.5mm)))
+	(constraint length (min 23.92mm) (max 42.92mm)))

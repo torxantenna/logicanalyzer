@@ -27,9 +27,24 @@ else is bundled with the project.
 - **Net classes:** the `DataIn` (`/DIN*`) and `DataOut` (`/DOUT*`) classes use
   0.13 mm tracks with 0.1 mm clearance. Everything else is `Default`: 0.13 mm
   tracks, 0.15 mm clearance, 0.6/0.3 mm vias.
-- **Length skew:** within each data group, track lengths must match to within
-  9.5 mm. That is 50 ps at the 0.19 mm/ps propagation velocity assumed for the
-  data lines. See `LogicAnalyzerV2.kicad_dru`.
+- **Timing match:** each data line must be within ±50 ps of a reference line
+  in its group (DIN13 for inputs, DOUT13 for outputs). That is the original JITX
+  `timing-difference` constraint. KiCad 8 has no time-based rules, so
+  `LogicAnalyzerV2.kicad_dru` turns it into a length window of reference length
+  ±9.5 mm, using 0.19 mm/ps:
+  - DIN: 10.66–29.66 mm
+  - DOUT: 23.92–42.92 mm
+
+  These windows are fixed numbers. If DIN13 or DOUT13 is rerouted, recompute them.
+
+### Not carried over from JITX
+
+KiCad has no equivalent for these, so they were dropped:
+
+- The data-line insertion-loss figure (0.008 dB/mm at 1 GHz).
+- Per-net voltage properties (VREF, EXT_VREF and 5 V at 5.0 V; 3.3 V nets at
+  3.3 V, all ±5%).
+- The OCDB design checks that used them.
 
 ## History
 
