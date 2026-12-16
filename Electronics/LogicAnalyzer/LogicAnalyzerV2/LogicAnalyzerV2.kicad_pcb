@@ -7758,7 +7758,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SK-13D01-G030"
+		(property "Value" "SK13D07VG5"
 			(at -0.75 -4.6256 90)
 			(layer "F.Fab")
 			(uuid "bc810b4f-9c1b-3a1b-6e6c-ecbff4e81e72")

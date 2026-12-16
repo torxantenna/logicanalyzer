@@ -22,6 +22,10 @@ This is a KiCad 8 project. Open `LogicAnalyzerV2.kicad_pro` in KiCad 8 or newer.
 The mounting holes come from KiCad's standard `MountingHole` library. Everything
 else is bundled with the project.
 
+S1 is a SHOU HAN SK13D07VG5 slide switch (LCSC C393948), which is the part on
+the built boards. Its footprint and 3D model still carry the name of the
+originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
+
 ## Design rules
 
 - **Net classes:** the `DataIn` (`/DIN*`) and `DataOut` (`/DOUT*`) classes use

@@ -2052,7 +2052,7 @@
 			)
 		)
 	)
-	(symbol "SK-13D01-G030"
+	(symbol "SK13D07VG5"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -2064,7 +2064,7 @@
 				)
 			)
 		)
-		(property "Value" "SK-13D01-G030"
+		(property "Value" "SK13D07VG5"
 			(at 0 6.08 0)
 			(effects
 				(font
@@ -2099,7 +2099,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "SK-13D01-G030_1_0"
+		(symbol "SK13D07VG5_1_0"
 			(rectangle
 				(start -7.62 -2.54)
 				(end 7.62 5.08)

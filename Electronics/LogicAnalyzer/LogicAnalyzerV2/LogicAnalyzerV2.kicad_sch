@@ -2055,7 +2055,7 @@
 				)
 			)
 		)
-		(symbol "LogicAnalyzerV2:SK-13D01-G030"
+		(symbol "LogicAnalyzerV2:SK13D07VG5"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2067,7 +2067,7 @@
 					)
 				)
 			)
-			(property "Value" "SK-13D01-G030"
+			(property "Value" "SK13D07VG5"
 				(at 0 6.08 0)
 				(effects
 					(font
@@ -2102,7 +2102,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "SK-13D01-G030_1_0"
+			(symbol "SK13D07VG5_1_0"
 				(rectangle
 					(start -7.62 -2.54)
 					(end 7.62 5.08)
@@ -8386,7 +8386,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LogicAnalyzerV2:SK-13D01-G030")
+		(lib_id "LogicAnalyzerV2:SK13D07VG5")
 		(at 214.63 99.06 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8403,7 +8403,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SK-13D01-G030"
+		(property "Value" "SK13D07VG5"
 			(at 214.63 105.14 90)
 			(effects
 				(font
@@ -8421,7 +8421,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/lcsc/2108142330_G-Switch-SK-13D01-G030_C2848875.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C393948.html"
 			(at 214.63 99.06 90)
 			(effects
 				(font
@@ -8448,7 +8448,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Lying 1A 单刀三掷 24V Black 10000次 Plugin  Slide Switches ROHS"
+		(property "Description" "Slide switch, SP3T, through-hole (SHOU HAN SK13D07VG5, LCSC C393948)"
 			(at 214.63 99.06 270)
 			(effects
 				(font
@@ -8457,7 +8457,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "G-Switch"
+		(property "Manufacturer" "SHOU HAN"
 			(at 214.63 99.06 270)
 			(effects
 				(font
@@ -8466,7 +8466,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "SK-13D01-G030"
+		(property "MPN" "SK13D07VG5"
 			(at 214.63 99.06 270)
 			(effects
 				(font
