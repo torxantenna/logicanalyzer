@@ -1,9 +1,7 @@
-/pending.*dat
-
-# Data Cache - Files that don't need to be version controlled.
-designs/**/cache/
-designs/**/design-info/stable.design.backup*
-designs/**/design-info/physical-layout.design~
-
-#
-.slm
+# KiCad local/cache files
+*.kicad_prl
+fp-info-cache
+*-backups/
+_autosave-*
+*.lck
+~*.lck

@@ -1,0 +1,129 @@
+(footprint "C_0402"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0.75 0 90)
+		(layer "F.SilkS")
+		(uuid "a864b89c-9139-9453-0c5f-ba0ca3763a60")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "C_0402"
+		(at 0.6 0 90)
+		(layer "F.Fab")
+		(uuid "91a19497-394e-c062-f00b-47662cf5057d")
+		(effects
+			(font
+				(size 0.3 0.3)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e6298a4b-0f82-4051-840e-47d75a325bb4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e1175aea-1387-4518-8144-0eb920b2226e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1e7eee6d-2819-4d07-a0b8-ab8ec4eea4d5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.45 -0.7)
+		(end -0.45 0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "12321140-756d-35ca-32b3-3ac837618a7e")
+	)
+	(fp_line
+		(start -0.45 0.7)
+		(end 0.45 0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3dd5ff42-f87b-1ad9-ac6a-bf54bd1a2937")
+	)
+	(fp_line
+		(start 0.45 -0.7)
+		(end -0.45 -0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c6cde084-80d5-479f-f4e2-8bce0e9fe6af")
+	)
+	(fp_line
+		(start 0.45 0.7)
+		(end 0.45 -0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c9d306ce-680b-d0c8-aefd-7c8dc480feaa")
+	)
+	(pad "1" smd rect
+		(at 0 -0.409861)
+		(size 0.6 0.280278)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "b6f6b9ae-636f-b8de-3f69-0e98f244933b")
+	)
+	(pad "2" smd rect
+		(at 0 0.409861)
+		(size 0.6 0.280278)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "0ba8bc41-f7e9-d5e9-f94c-31eef72e63fa")
+	)
+	(model "${KIPRJMOD}/3d-models/C_0402.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 90)
+		)
+	)
+)

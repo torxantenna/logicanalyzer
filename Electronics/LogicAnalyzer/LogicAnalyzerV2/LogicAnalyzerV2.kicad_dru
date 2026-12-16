@@ -1,0 +1,13 @@
+(version 1)
+
+# Carried over from the original JITX design: within each group, every data line
+# must be within 50 ps of the others. At the 0.19 mm/ps propagation velocity used
+# for the data lines, 50 ps corresponds to 9.5 mm of track length.
+
+(rule "DIN length skew"
+	(condition "A.NetClass == 'DataIn'")
+	(constraint skew (max 9.5mm)))
+
+(rule "DOUT length skew"
+	(condition "A.NetClass == 'DataOut'")
+	(constraint skew (max 9.5mm)))
