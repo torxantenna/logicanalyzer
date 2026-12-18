@@ -376,7 +376,8 @@ def load_netlist(path):
             'value': c.findtext('value'), 'footprint': c.findtext('footprint'),
             'datasheet': c.findtext('datasheet'),
             'fields': {f.get('name'): f.text or '' for f in (fields if fields is not None else [])}}
-    nets = {n.get('name'): sorted((x.get('ref'), x.get('pin'), x.get('pintype')) for x in n.findall('node'))
+    nets = {n.get('name'): sorted((x.get('ref'), x.get('pin'), x.get('pinfunction') or '', x.get('pintype'))
+                                  for x in n.findall('node'))
             for n in root.find('nets')}
     parts = {}
     for lp in root.find('libparts'):
@@ -384,6 +385,14 @@ def load_netlist(path):
         parts[f'{lp.get("lib")}:{lp.get("part")}'] = sorted(
             (p.get('num'), p.get('name'), p.get('type')) for p in (pins if pins is not None else []))
     return {'components': comps, 'nets': nets, 'library parts': parts}
+
+
+def strip_pad_suffix(nets):
+    """KiCad 11 writes a node's pinfunction as <pin name>_<pad number>; drop that suffix."""
+    def strip(func, pin):
+        return func[:-len(pin) - 1] if func.endswith('_' + pin) else func
+    return {name: sorted((ref, pin, strip(func, pin), kind) for ref, pin, func, kind in nodes)
+            for name, nodes in nets.items()}
 
 
 def compare_netlist(ref_out, new_out, report):
@@ -394,11 +403,19 @@ def compare_netlist(ref_out, new_out, report):
         if a[k] == b[k]:
             report.append(f'- {k}: identical ({len(a[k])})')
             continue
+        ka, kb, note = a[k], b[k], ''
+        if k == 'nets':  # ignore KiCad 11's pad-number suffix on pin names
+            ka, kb = strip_pad_suffix(ka), strip_pad_suffix(kb)
+            if ka != a[k] or kb != b[k]:
+                note = ', ignoring the pad number KiCad 11 adds to pin names (GND -> GND_7)'
+            if ka == kb:
+                report.append(f'- {k}: same ({len(ka)}){note}')
+                continue
         same = False
-        diff = sorted(n for n in set(a[k]) | set(b[k]) if a[k].get(n) != b[k].get(n))
-        report.append(f'- {k}: DIFFERS in {len(diff)} of {len(a[k])}: {", ".join(diff[:8])}')
+        diff = sorted(n for n in set(ka) | set(kb) if ka.get(n) != kb.get(n))
+        report.append(f'- {k}: DIFFERS in {len(diff)} of {len(ka)}{note}: {", ".join(diff[:8])}')
         for n in diff[:3]:
-            report.append(f'  - {n}: {json.dumps(a[k].get(n))[:200]} -> {json.dumps(b[k].get(n))[:200]}')
+            report.append(f'  - {n}: {json.dumps(ka.get(n))[:200]} -> {json.dumps(kb.get(n))[:200]}')
     return same
 
 
