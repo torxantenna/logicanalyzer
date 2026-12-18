@@ -20,7 +20,7 @@ KiCad 8 can't read it. For KiCad 9 or 10, export a copy with
 | `3d-models/` | STEP models referenced by the footprints |
 | `custom/` | Logo artwork and footprints (`Logo.pretty`), footprint scaling script, board STEP export |
 | `output/` | Fabrication files as last sent out: Gerbers, drill files, BOM and placement (CPL) |
-| `scripts/` | `check_channel_skew.py` (see below) |
+| `scripts/` | `check_channel_skew.py` and `compare_kicad_versions.py` (see below) |
 
 The mounting holes come from KiCad's standard `MountingHole` library. Everything
 else is bundled with the project.
@@ -52,6 +52,38 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
   For scale, at 400 MS/s a sample is 2.5 ns. The TXU0104 datasheet (SCES937B)
   allows up to 3 ns output skew between channels of one chip for 5 V → 3.3 V, and
   0.5–10 ns propagation delay, with no limit on the difference between chips.
+
+## Checking a KiCad upgrade
+
+`scripts/compare_kicad_versions.py` runs every check and export with two
+versions of `kicad-cli`, and compares the results:
+
+- Gerbers and drill files by shape, not by text.
+- The netlist with all fields, the BOM and the placement file.
+- ERC and DRC results.
+- The channel-skew report.
+
+Each project is this folder, another folder, or `git:<revision>`. To compare the
+last KiCad 8 version of the project (commit 1b52ed2, "read pad nets in the
+KiCad 9+ board format") with the current files in KiCad 11:
+
+```
+python3 scripts/compare_kicad_versions.py --ref git:1b52ed2 \
+    --ref-cli /path/to/kicad8/kicad-cli --new-cli /path/to/kicad11/kicad-cli
+```
+
+The move to KiCad 11 was checked with 11.0.0-rc1. Expected differences against
+KiCad 8:
+
+- Copper arcs whose ends move by under 0.1 µm.
+- The stored plot settings now include Edge.Cuts.
+- ERC lists fewer pin-type warnings.
+- DRC reports two dangling arcs inside J2 pads.
+- The channel-skew spread is 112 ps instead of 109 ps, because KiCad 11 measures
+  tracks inside pads differently.
+
+To check a newer KiCad 11 build, compare the current files with the old and the
+new `kicad-cli` (leave out `--ref`); everything should match.
 
 ### Not carried over from JITX
 
