@@ -1,0 +1,3 @@
+# kicad-python with the KiCad 11 API (released kicad-python 0.9.x only has KiCad 10's).
+# Nightly build of kicad-python main, checked with KiCad 11.0.0-rc1.
+kicad-python-nightly==0.10.0.dev2026121722504800000383

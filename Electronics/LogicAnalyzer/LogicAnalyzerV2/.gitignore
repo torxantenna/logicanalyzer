@@ -9,3 +9,7 @@ _autosave-*
 # KiCad 11 local history (backups kept in the project folder)
 .history/
 .history_old*/
+
+# Board generator output
+generator/out/
+__pycache__/
