@@ -6801,7 +6801,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 48.26 87.63 0)
 			(effects
 				(font
@@ -6811,15 +6811,6 @@
 			)
 		)
 		(property "Name" "shifter"
-			(at 48.26 87.63 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 48.26 87.63 0)
 			(effects
 				(font
@@ -6951,7 +6942,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "2.54mm Plugin 3A 3P -40℃~+105℃ Shrouded 1x3P side 8.5mm Square Holes Push-Pull,P=2.54mm  Female Headers ROHS"
 			(at 187.96 99.06 0)
 			(effects
 				(font
@@ -6961,15 +6952,6 @@
 			)
 		)
 		(property "Name" "J3"
-			(at 187.96 99.06 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "2.54mm Plugin 3A 3P -40℃~+105℃ Shrouded 1x3P side 8.5mm Square Holes Push-Pull,P=2.54mm  Female Headers ROHS"
 			(at 187.96 99.06 0)
 			(effects
 				(font
@@ -7068,7 +7050,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 139.7 128.27 0)
 			(effects
 				(font
@@ -7078,15 +7060,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 139.7 128.27 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 139.7 128.27 0)
 			(effects
 				(font
@@ -7182,7 +7155,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 146.05 119.38 0)
 			(effects
 				(font
@@ -7192,15 +7165,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 146.05 119.38 180)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 146.05 119.38 180)
 			(effects
 				(font
@@ -7296,7 +7260,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 120.65 119.38 0)
 			(effects
 				(font
@@ -7306,15 +7270,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 120.65 119.38 180)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 120.65 119.38 180)
 			(effects
 				(font
@@ -7410,7 +7365,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 48.26 63.5 0)
 			(effects
 				(font
@@ -7420,15 +7375,6 @@
 			)
 		)
 		(property "Name" "shifter"
-			(at 48.26 63.5 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 48.26 63.5 0)
 			(effects
 				(font
@@ -7560,7 +7506,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "75V 500mW 1V@10mA 4ns 200mA LL-34  Switching Diode ROHS"
 			(at 137.16 97.79 0)
 			(effects
 				(font
@@ -7570,15 +7516,6 @@
 			)
 		)
 		(property "Name" "D1"
-			(at 137.16 97.79 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "75V 500mW 1V@10mA 4ns 200mA LL-34  Switching Diode ROHS"
 			(at 137.16 97.79 0)
 			(effects
 				(font
@@ -7674,7 +7611,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 97.79 39.37 0)
 			(effects
 				(font
@@ -7684,15 +7621,6 @@
 			)
 		)
 		(property "Name" "shifter"
-			(at 97.79 39.37 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 97.79 39.37 0)
 			(effects
 				(font
@@ -7824,7 +7752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RESISTOR AEC -Q200"
 			(at 148.59 95.25 0)
 			(effects
 				(font
@@ -7834,15 +7762,6 @@
 			)
 		)
 		(property "Name" "r1"
-			(at 148.59 95.25 90)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "RESISTOR AEC -Q200"
 			(at 148.59 95.25 90)
 			(effects
 				(font
@@ -7938,7 +7857,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 127 119.38 0)
 			(effects
 				(font
@@ -7948,15 +7867,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 127 119.38 180)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 127 119.38 180)
 			(effects
 				(font
@@ -8052,7 +7962,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 97.79 88.9 0)
 			(effects
 				(font
@@ -8062,15 +7972,6 @@
 			)
 		)
 		(property "Name" "shifter"
-			(at 97.79 88.9 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 97.79 88.9 0)
 			(effects
 				(font
@@ -8202,7 +8103,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 120.65 128.27 0)
 			(effects
 				(font
@@ -8212,15 +8113,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 120.65 128.27 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 120.65 128.27 0)
 			(effects
 				(font
@@ -8316,7 +8208,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 133.35 119.38 0)
 			(effects
 				(font
@@ -8326,15 +8218,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 133.35 119.38 180)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 133.35 119.38 180)
 			(effects
 				(font
@@ -8430,7 +8313,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Slide switch, SP3T, through-hole (SHOU HAN SK13D07VG5, LCSC C393948)"
 			(at 214.63 99.06 0)
 			(effects
 				(font
@@ -8440,15 +8323,6 @@
 			)
 		)
 		(property "Name" "J1"
-			(at 214.63 99.06 270)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Slide switch, SP3T, through-hole (SHOU HAN SK13D07VG5, LCSC C393948)"
 			(at 214.63 99.06 270)
 			(effects
 				(font
@@ -8556,7 +8430,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 146.05 128.27 0)
 			(effects
 				(font
@@ -8566,15 +8440,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 146.05 128.27 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 146.05 128.27 0)
 			(effects
 				(font
@@ -8670,7 +8535,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 127 128.27 0)
 			(effects
 				(font
@@ -8680,15 +8545,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 127 128.27 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 127 128.27 0)
 			(effects
 				(font
@@ -8784,7 +8640,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "-  Raspberry Pi ROHS"
 			(at 156.21 60.96 0)
 			(effects
 				(font
@@ -8794,15 +8650,6 @@
 			)
 		)
 		(property "Name" "U7"
-			(at 156.21 60.96 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "-  Raspberry Pi ROHS"
 			(at 156.21 60.96 0)
 			(effects
 				(font
@@ -9021,7 +8868,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RES SMD 100K OHM 1% 1/16W 0402"
 			(at 137.16 105.41 0)
 			(effects
 				(font
@@ -9031,15 +8878,6 @@
 			)
 		)
 		(property "Name" "r2"
-			(at 137.16 105.41 90)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "RES SMD 100K OHM 1% 1/16W 0402"
 			(at 137.16 105.41 90)
 			(effects
 				(font
@@ -9135,7 +8973,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 48.26 39.37 0)
 			(effects
 				(font
@@ -9145,15 +8983,6 @@
 			)
 		)
 		(property "Name" "shifter"
-			(at 48.26 39.37 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 48.26 39.37 0)
 			(effects
 				(font
@@ -9285,7 +9114,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 133.35 128.27 0)
 			(effects
 				(font
@@ -9295,15 +9124,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 133.35 128.27 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 133.35 128.27 0)
 			(effects
 				(font
@@ -9399,7 +9219,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 152.4 119.38 0)
 			(effects
 				(font
@@ -9409,15 +9229,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 152.4 119.38 180)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 152.4 119.38 180)
 			(effects
 				(font
@@ -9513,7 +9324,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 152.4 128.27 0)
 			(effects
 				(font
@@ -9523,15 +9334,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 152.4 128.27 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 152.4 128.27 0)
 			(effects
 				(font
@@ -9627,7 +9429,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Gold 3A Shrouded Square Pins 2.54mm 32P 6mm -55℃~+105℃ 2.54mm 双排 Black Brass 2x16P 2.54mm Push-Pull,P=2.54mm  Pin Headers ROHS"
 			(at 214.63 55.88 0)
 			(effects
 				(font
@@ -9637,15 +9439,6 @@
 			)
 		)
 		(property "Name" "J2"
-			(at 214.63 55.88 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Gold 3A Shrouded Square Pins 2.54mm 32P 6mm -55℃~+105℃ 2.54mm 双排 Black Brass 2x16P 2.54mm Push-Pull,P=2.54mm  Pin Headers ROHS"
 			(at 214.63 55.88 0)
 			(effects
 				(font
@@ -9831,7 +9624,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3A Shrouded Square Pins 2.54mm 3P 6mm 2.54mm Plugin 1x3P Push-Pull,P=2.54mm  Pin Headers ROHS"
 			(at 166.37 100.33 0)
 			(effects
 				(font
@@ -9841,15 +9634,6 @@
 			)
 		)
 		(property "Name" "J4"
-			(at 166.37 100.33 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "3A Shrouded Square Pins 2.54mm 3P 6mm 2.54mm Plugin 1x3P Push-Pull,P=2.54mm  Pin Headers ROHS"
 			(at 166.37 100.33 0)
 			(effects
 				(font
@@ -9948,7 +9732,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 97.79 63.5 0)
 			(effects
 				(font
@@ -9958,15 +9742,6 @@
 			)
 		)
 		(property "Name" "shifter"
-			(at 97.79 63.5 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "1.08V~5.5V 4 200Mbps 1.08V~5.5V TSSOP-14  Translators / Level Shifters ROHS"
 			(at 97.79 63.5 0)
 			(effects
 				(font
@@ -10098,7 +9873,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 139.7 119.38 0)
 			(effects
 				(font
@@ -10108,15 +9883,6 @@
 			)
 		)
 		(property "Name" "cap"
-			(at 139.7 119.38 180)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
 			(at 139.7 119.38 180)
 			(effects
 				(font
