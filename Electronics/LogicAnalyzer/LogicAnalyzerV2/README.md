@@ -5,7 +5,9 @@ level shifters translate the probe inputs (selectable reference voltage) to the
 Pico's 3.3 V GPIOs. The board also carries a 2×16 input header and trigger-chaining
 connectors. 4-layer, 55.5 × 65 mm, built on the JLCPCB JLC2313 stackup.
 
-This is a KiCad 8 project. Open `LogicAnalyzerV2.kicad_pro` in KiCad 8 or newer.
+This is a KiCad 11 project. Open `LogicAnalyzerV2.kicad_pro` in KiCad 11 or newer.
+KiCad 8 can't read it. For KiCad 9 or 10, export a copy with
+`kicad-cli project downgrade --target 10.0 -o <folder> LogicAnalyzerV2.kicad_pro`.
 
 ## Layout
 
@@ -18,9 +20,14 @@ This is a KiCad 8 project. Open `LogicAnalyzerV2.kicad_pro` in KiCad 8 or newer.
 | `3d-models/` | STEP models referenced by the footprints |
 | `custom/` | Logo artwork and footprints (`Logo.pretty`), footprint scaling script, board STEP export |
 | `output/` | Fabrication files as last sent out: Gerbers, drill files, BOM and placement (CPL) |
+| `scripts/` | `check_channel_skew.py` (see below) |
 
 The mounting holes come from KiCad's standard `MountingHole` library. Everything
 else is bundled with the project.
+
+With Protel filename extensions, KiCad 9 and later name the inner copper layers
+`.g1` (In1) and `.g2` (In2); KiCad 8 used `.g2` and `.g3`. Check that the fab
+reads the layer order correctly.
 
 S1 is a SHOU HAN SK13D07VG5 slide switch (LCSC C393948), which is the part on
 the built boards. Its footprint and 3D model still carry the name of the
@@ -32,8 +39,8 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
   0.13 mm tracks with 0.15 mm clearance. JITX specified 0.1 mm, but the 0.15 mm
   board minimum always overrode it. Everything else is `Default`: 0.13 mm tracks,
   0.15 mm clearance, 0.6/0.3 mm vias.
-- **Channel timing:** run `scripts/check_channel_skew.py` (needs KiCad 8+ for
-  `kicad-cli`). For each of the 24 channels it adds the DIN track (J2 → shifter)
+- **Channel timing:** run `scripts/check_channel_skew.py` (needs `kicad-cli`
+  from KiCad 11). For each of the 24 channels it adds the DIN track (J2 → shifter)
   and the DOUT track (shifter → Pico), using lengths measured by KiCad, and checks
   that every channel is within ±50 ps of the middle of the group, i.e. a spread of
   at most 100 ps at 0.19 mm/ps. Change the budget with `--budget-ps`. KiCad's
@@ -62,3 +69,7 @@ hand in JITX's board editor, and exported to KiCad. KiCad was only used for
 finishing touches: mounting holes, logo, and small track fixes. In December 2026 the JITX sources were removed and
 the KiCad project became the only source of truth. The old JITX code is still
 in the git history, before the commit that removed it.
+
+The project was moved from KiCad 8 to KiCad 11 format with KiCad 11.0.0-rc1.
+Fabrication outputs are unchanged: every layer has the same shapes, apart from
+copper arcs, whose endpoints KiCad 11 rounds differently (by under 0.1 µm).

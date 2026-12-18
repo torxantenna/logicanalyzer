@@ -5,3 +5,7 @@ fp-info-cache
 _autosave-*
 *.lck
 ~*.lck
+
+# KiCad 11 local history (backups kept in the project folder)
+.history/
+.history_old*/
