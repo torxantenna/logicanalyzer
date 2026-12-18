@@ -79,7 +79,8 @@ def channel_pairs(board_text):
         pad_net = {}
         for pm in re.finditer(r'\(pad "([^"]+)"', fp):
             pad = fp[pm.start():block_end(fp, pm.start())]
-            net = re.search(r'\(net \d+ "([^"]*)"\)', pad)
+            # KiCad 8: (net 16 "/DIN1"); KiCad 9 and later drop the net number: (net "/DIN1")
+            net = re.search(r'\(net (?:\d+ )?"([^"]*)"\)', pad)
             if net:
                 pad_net[pm.group(1)] = net.group(1)
         for a, b in TXU0104_A_TO_B.items():
