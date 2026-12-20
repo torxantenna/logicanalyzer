@@ -9,6 +9,7 @@ can read and edit:
 - Board layers are KiCad layer names ("F.Cu", "User.1") instead of enum names.
 - A net is its name ("/DIN1"), a UUID is its string.
 - Polygon outlines are lists of points; arc nodes are {"arc": {"start", "mid", "end"}}.
+- A MinOptMax (a tuning pattern's target length or skew) is {"min", "opt", "max"} in mm.
 - Other enums are their protobuf names, other messages are objects.
 
 Fields left at their protobuf default are not written; a message that is present but
@@ -31,6 +32,7 @@ KIID = 'kiapi.common.types.KIID'
 NET = 'kiapi.board.types.Net'
 POLYLINE_NODE = 'kiapi.common.types.PolyLineNode'
 BOARD_LAYER = 'kiapi.board.types.BoardLayer'
+MIN_OPT_MAX = 'kiapi.common.types.MinOptMax'  # integer nm on board items
 
 
 def mm(nm):
@@ -96,6 +98,8 @@ def to_json(msg):
         return msg.value
     if name == NET:
         return msg.name
+    if name == MIN_OPT_MAX:
+        return {f.name: mm(v) for f, v in msg.ListFields()}
     if name == POLYLINE_NODE:
         if msg.WhichOneof('geometry') == 'point':
             return to_json(msg.point)
@@ -140,6 +144,10 @@ def from_json(value, msg):
         return msg
     if name == NET:
         msg.name = value
+        return msg
+    if name == MIN_OPT_MAX:
+        for k, v in value.items():
+            setattr(msg, k, nm(v))
         return msg
     if name == POLYLINE_NODE:
         if isinstance(value, dict):

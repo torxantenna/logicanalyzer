@@ -40,8 +40,9 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import board_api as api  # noqa: E402
-from derived_uuids import child_uuids, field_uuid, footprint_uuid  # noqa: E402
-from layout_json import from_json, layer_enum_name, merge  # noqa: E402
+import tuning  # noqa: E402
+from derived_uuids import child_uuids, field_uuid, footprint_uuid, item_uuids  # noqa: E402
+from layout_json import from_json, layer_enum_name, merge, to_json  # noqa: E402
 from kipy.annotation import ForwardAnnotationSettings  # noqa: E402
 from kipy.geometry import Angle, Vector2  # noqa: E402
 from kipy.proto.board import board_commands_pb2 as BC  # noqa: E402
@@ -49,6 +50,7 @@ from kipy.proto.board import board_types_pb2 as BT  # noqa: E402
 from kipy.proto.common.commands import annotation_commands_pb2 as AC  # noqa: E402
 from kipy.proto.common.commands import editor_commands_pb2 as EC  # noqa: E402
 from kipy.proto.common.types import DocumentType  # noqa: E402
+from kipy.proto.common.types import KiCadObjectType as KOT  # noqa: E402
 from kipy.proto.common.types import base_types_pb2 as BaseT  # noqa: E402
 from kipy.util import pack_any  # noqa: E402
 from google.protobuf.empty_pb2 import Empty  # noqa: E402
@@ -227,7 +229,62 @@ def create_board_items(kicad, doc, layout):
     return zones
 
 
+def create_tuning_patterns(kicad, doc, layout):
+    """Draw each tuning pattern's baseline and create the pattern on it, in layout
+    order (a pattern avoids the copper of those made before it, so the order matters).
+    Returns the patterns and {generated track UUID: derived UUID}."""
+    patterns = tuning.pattern_messages(layout)
+    for entry, msg in patterns:
+        api.create_items(kicad, doc, tuning.baseline_tracks(entry, msg), 'baseline tracks')
+        api.create_items(kicad, doc, [msg], f"tuning pattern on {entry['net']}")
+    tracks = (api.get_items(kicad, doc, KOT.KOT_PCB_TRACE, BT.Track)
+              + api.get_items(kicad, doc, KOT.KOT_PCB_ARC, BT.Arc))
+    by_id = {t.id.value: t for t in tracks}
+    made = {g.id.value: g for g in api.get_items(kicad, doc, KOT.KOT_PCB_GENERATOR, BT.TuningPattern)}
+    uuid_map = {}
+    member_ids = set()
+    for entry, msg in patterns:
+        g = made[msg.id.value]
+        members = [by_id[m.value] for m in g.members if m.value in by_id]
+        for k, t in enumerate(tuning.order_members(members, g.origin)):
+            uuid_map[t.id.value] = tuning.member_uuid(msg.id.value, k)
+            member_ids.add(t.id.value)
+    # KiCad also redraws the tracks the baseline joins (it merges straight pieces and
+    # may turn tracks round), with new random UUIDs: give every other track the UUID
+    # derived from its content, as if it came from the layout file. Identical tracks
+    # are interchangeable, so the order doesn't matter.
+    for section, cls in (('tracks', BT.Track), ('arcs', BT.Arc)):
+        others = [t for t in tracks if type(t) is cls and t.id.value not in member_ids]
+        contents = []
+        for t in others:
+            m = cls()
+            m.CopyFrom(t)
+            for name in ('id', 'parent'):  # what the extractor leaves out
+                if name in m.DESCRIPTOR.fields_by_name:
+                    m.ClearField(name)
+            contents.append(from_json(to_json(m), cls()))
+        for t, uuid in zip(others, item_uuids(section, contents)):
+            if t.id.value != uuid:
+                uuid_map[t.id.value] = uuid
+    if patterns:
+        print(f'Created {len(patterns)} tuning patterns')
+    return patterns, uuid_map
+
+
+def derive_generated_uuids(board_path, uuid_map, kicad_cli):
+    """Give the tracks KiCad generated their derived UUIDs, in the saved board file,
+    and have KiCad save it again, which puts the items in the order it gives them."""
+    with open(board_path, encoding='utf-8') as f:
+        text = tuning.replace_uuids(f.read(), uuid_map)
+    with tempfile.TemporaryDirectory(prefix='generate-board-') as tmp:
+        text = api.resave(text, kicad_cli, tmp)
+    with open(board_path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+
 def generate(layout, out_dir, kicad_cli, refill=False):
+    """Generate the board into `out_dir`. Returns the board's path and, for each tuning
+    pattern, (net, target length, routed length as KiCad's DRC measures it) in mm."""
     copy_project(api.PROJECT_DIR, out_dir)
     board_path = os.path.join(out_dir, api.NAME + '.kicad_pcb')
     if os.path.exists(board_path):
@@ -255,6 +312,7 @@ def generate(layout, out_dir, kicad_cli, refill=False):
         result = update_from_schematic(kicad)
         print(f'Updated from schematic: {result.warning_count} warnings')
         zones = create_board_items(kicad, board._doc, layout)
+        patterns, uuid_map = create_tuning_patterns(kicad, board._doc, layout)
         to_fill = [z.id for z in zones if refill or not z.filled_polygons]
         if to_fill:
             board.refill_zones(None if len(to_fill) == len(zones) else to_fill)
@@ -270,8 +328,14 @@ def generate(layout, out_dir, kicad_cli, refill=False):
     for name in os.listdir(out_dir):
         if name.endswith('.lck'):
             os.remove(os.path.join(out_dir, name))
+    if uuid_map:
+        derive_generated_uuids(board_path, uuid_map, kicad_cli)
     keep_project_board_version(board_path, kicad_cli)
-    return board_path
+    report = []
+    if patterns:
+        lengths = tuning.drc_lengths_mm(board_path, {e['net'] for e, _ in patterns}, kicad_cli)
+        report = [(e['net'], m.target_length.opt / 1e6, lengths.get(e['net'], 0.0)) for e, m in patterns]
+    return board_path, report
 
 
 def keep_project_board_version(board_path, kicad_cli):
@@ -343,8 +407,17 @@ def main():
     out_dir = os.path.abspath(args.out)
     if os.path.abspath(out_dir) == api.PROJECT_DIR:
         raise SystemExit('--out must not be the project folder; use --replace-board')
-    board = generate(layout, out_dir, api.find_kicad_cli(args.kicad_cli), args.refill_zones)
+    board, report = generate(layout, out_dir, api.find_kicad_cli(args.kicad_cli), args.refill_zones)
     print(f'Wrote {os.path.relpath(board)}')
+    off = [(n, t, got) for n, t, got in report if abs(got - t) > tuning.LENGTH_TOLERANCE_MM]
+    if off:
+        for n, t, got in off:
+            print(f'error: {n} is {got:.6f} mm long, its tuning pattern targets {t:.6f} mm')
+        raise SystemExit(f'{len(off)} tuned nets are off their target length by more than '
+                         f'{tuning.LENGTH_TOLERANCE_MM * 1000:g} um; run tune_patterns.py')
+    if report:
+        worst = max(abs(got - t) for _, t, got in report)
+        print(f'{len(report)} tuned nets within {worst * 1000:.1f} um of their target length')
     target = os.path.join(api.PROJECT_DIR, api.NAME + '.kicad_pcb')
     if args.replace_board:
         replace_board(board, target)

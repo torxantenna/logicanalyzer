@@ -58,7 +58,9 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
 
 `generator/generate_board.py` builds the board through the KiCad 11 API from the
 schematic, the footprint libraries and `generator/board_layout.json`, which holds the
-board setup, placement, tracks, vias, zones and drawings. `generator/extract_layout.py`
+board setup, placement, tracks, vias, zones and drawings. The meanders on the data lines
+are KiCad tuning patterns that KiCad draws to each net's target length; after changing
+one, run `generator/tune_patterns.py`. `generator/extract_layout.py`
 writes that file from a board. The committed `LogicAnalyzerV2.kicad_pcb` is the
 generator's output, and `generator/generate_board.py --check` confirms it still is.
 Item UUIDs are derived from the items. After editing the board in KiCad, run
@@ -114,7 +116,9 @@ The board was first described in JITX (Stanza code), then placed and routed by
 hand in JITX's board editor, and exported to KiCad. KiCad was only used for
 finishing touches: mounting holes, logo, and small track fixes. In December 2026 the JITX sources were removed and
 the KiCad project became the only source of truth. The old JITX code is still
-in the git history, before the commit that removed it.
+in the git history, before the commit that removed it. The meanders on the data
+lines were drawn in JITX too; they were later replaced with KiCad tuning patterns
+of the same lengths.
 
 The project was moved from KiCad 8 to KiCad 11 format with KiCad 11.0.0-rc1.
 Fabrication outputs are unchanged: every layer has the same shapes, apart from

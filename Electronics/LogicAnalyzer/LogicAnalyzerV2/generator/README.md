@@ -7,7 +7,8 @@ KiCad 11 IPC API through a headless `kicad-cli api-server`:
 - the footprint libraries (`LogicAnalyzerV2.pretty`, `custom/Logo.pretty` and KiCad's
   `MountingHole`), which provide pads, drawings and 3D models;
 - `board_layout.json`, which provides everything else: board setup, footprint placement,
-  tracks, vias, zones and drawings.
+  tracks, vias, zones, drawings and the tuning patterns that make the meanders on the
+  data lines (see [Length tuning](#length-tuning)).
 
 `extract_layout.py` writes `board_layout.json` from a board.
 
@@ -80,7 +81,8 @@ line. KiCad refuses to open a file with a newer format version, and nightly buil
 write newer ones (20261217 for build 57c10c0b43~192) without changing the format of
 anything this board has.
 
-A run takes about 6 seconds. The server loads every footprint library in the library
+A run takes about 13 seconds, 6 of them for the board and the rest for the meanders,
+the UUIDs of their tracks and measuring their lengths. The server loads every footprint library in the library
 tables and needs about 1.6 GB of memory with KiCad's standard library installed.
 
 ## Changing the board
@@ -105,7 +107,9 @@ generator places footprints from the libraries). Put the change in the library o
 layout file, or accept the generator's version with `--replace-board`.
 
 In the layout file: edit `board_layout.json`, then run `generate_board.py
---replace-board`, with `--refill-zones` if tracks or zones changed.
+--replace-board`, with `--refill-zones` if tracks or zones changed. After changing a
+tuning pattern, or anything its meanders have to avoid, run `tune_patterns.py` first
+(see [Length tuning](#length-tuning)).
 
 Footprint references must be unique: both scripts stop if two footprints share one,
 because footprint UUIDs are derived from references. Groups aren't supported yet;
@@ -134,7 +138,11 @@ written by `layout_json.py`. Any field the API has can be added.
   footprint.
 - `shapes`, `texts`, `tracks`, `arcs`, `vias`, `zones`: as KiCad has them, with zone
   fills, sorted by net, then layer. Closed outlines don't repeat their first point at
-  the end; KiCad drops that point when the API creates them.
+  the end; KiCad drops that point when the API creates them. The tracks a tuning
+  pattern makes aren't here: the pattern makes them again.
+- `tuning_patterns`: one entry per pattern, the API's `TuningPattern` plus `net`,
+  `width` and `baseline` (see [Length tuning](#length-tuning)). Target lengths are
+  `{"min", "opt", "max"}` in mm.
 
 The file has no UUIDs: the generator derives them.
 
@@ -178,6 +186,101 @@ KiCad added their derived UUIDs:
 
 Running it again changes nothing.
 
+## Length tuning
+
+The 26 data lines (DIN1–DIN12 and DOUT1–DOUT14) are length-matched with meanders. They
+are KiCad tuning patterns: the layout file has a pattern per net, and KiCad draws the
+meanders. A pattern entry looks like this (shared values in `defaults`):
+
+```json
+{"net": "/DIN1", "baseline": [[120.250407, 93.305789], [122.530969, 92.910048], [124.414263, 93.134477]], "settings": {"initial_side": "TPMS_LEFT", "corner_radius_percent": 70, "max_amplitude": 0.712494, "min_spacing": 0.46215}, "target_length": {"min": 13.0207, "opt": 13.0217, "max": 13.0227}}
+```
+
+- `baseline`: the straight route the meanders replace, from the pattern's start through
+  any bends to its end. The rest of the net is ordinary tracks that end where the
+  baseline starts and ends.
+- `target_length`: the net's length as KiCad measures it, in mm.
+- `settings`: KiCad's meander settings (amplitude, spacing, corner radius as a percentage
+  of the spacing, which side the first meander goes to).
+
+The generator draws each baseline as tracks and creates the pattern on it, in layout
+order (a pattern keeps clear of the meanders made before it), then fills the zones.
+After saving, it measures every tuned net with KiCad's DRC and stops with an error if
+one is more than 2 µm off its target.
+
+Generated tracks get derived UUIDs too. KiCad gives the tracks of a meander, and the
+tracks next to it that it redraws, new random UUIDs. The generator gives each meander
+track one derived from the pattern's UUID and its place along the meander, and every
+other track the UUID it would have in the layout file. Then it saves the board again.
+
+### Amplitude: `tune_patterns.py`
+
+KiCad's tuner draws meanders up to the maximum amplitude and then lowers it to reach the
+target. Given more amplitude than it needs, it drops meanders from its own sum but not
+from the board: it reports the net as tuned, and the copper is longer. So each pattern
+needs the amplitude at which the meanders that fit give the target length.
+`tune_patterns.py` finds it by generating the board, measuring and adjusting, a few
+rounds of about 15 seconds each. Run it after changing a pattern or anything near one,
+then `generate_board.py --replace-board`:
+
+```bash
+.venv/bin/python generator/tune_patterns.py
+```
+
+The length jumps where a meander appears or changes shape, and tiny changes can tip a
+pattern over a jump (a 10 nm change in amplitude changes some nets by 0.1–1.7 mm). When
+the target falls inside a jump, the script makes that pattern's spacing 1 % smaller and
+searches again. For the same layout, KiCad draws the same meanders every time.
+
+### Where the meanders came from: `convert_meanders.py`
+
+The meanders were drawn in JITX and came into KiCad as plain tracks and arcs.
+`convert_meanders.py` replaced them once with tuning patterns, as close to the drawn
+ones as KiCad's tuner allows:
+
+1. In each data line, the meander runs from the first to the last arc with the radius
+   most of the line's arcs have (the routing corners have another). Its centre line,
+   amplitude, spacing and corner radius come from the straight pieces at the meanders'
+   tips.
+2. The meander is replaced by its baseline: the track that leads in, extended or cut to
+   the centre line, the centre line (with a bend where it changes direction), and the
+   track that leads out.
+3. The pattern gets the meander's spacing, corner radius, amplitude and starting side,
+   and the net's length on the old board, measured by KiCad's DRC, as its target.
+4. Where KiCad's meanders came out shifted along the baseline from the drawn ones, the
+   pattern starts that much further on, or on the other side if that is a smaller
+   shift.
+5. `tune_patterns.py` sets the amplitudes.
+
+It ends by writing the layout as `extract_layout.py` reads it back from the generated
+board. KiCad redraws the tracks next to each pattern in its own way: it merges straight
+pieces and turns some tracks round. It also stores the starting side of DOUT12, whose
+baseline bends, the other way round.
+
+To run it again, start from the layout before the conversion, in the git history; it
+stops if the layout already has tuning patterns.
+
+How close it got (90th percentile of the distance between the old and new centre
+lines; the image `generator/out/meanders_comparison.png` isn't committed):
+
+- Within 0.12 mm (the same shape, slightly shifted or with one smaller meander):
+  DIN2, DIN3, DIN5–DIN7, DIN12, DOUT1–DOUT3, DOUT5, DOUT6, DOUT8–DOUT11, DOUT13,
+  DOUT14 (17 nets).
+- 0.14–0.20 mm: DIN8, DIN10, DIN11, DOUT4, DOUT7. KiCad's tuner settled on a different
+  amplitude or number of meanders.
+- 0.27–0.53 mm: DIN1 and DOUT12, whose drawn meanders change direction partway along
+  (DOUT12's also change amplitude, and a pattern has one), and DIN4 and DIN9. DIN4, DIN9, DIN10 and DIN11 were curved waves without straight pieces, and
+  KiCad draws only rounded rectangles. DIN9 was two wide waves, which KiCad can't fit,
+  so its spacing is its baseline divided by 3.5.
+
+Every net has the length it had (as KiCad measures it), so the channel skew is
+unchanged.
+
+KiCad counts a track that runs inside a pad of its net from where it leaves the pad.
+Its tuner doesn't, so a meander starting inside a pad comes out short by KiCad's own
+DRC; DIN8, which starts inside J2's pad, was 146 µm short. The generator and
+`tune_patterns.py` measure with the DRC.
+
 ## How the generated board differs from the hand-made one
 
 The hand-made board was replaced with the generated one after the switch to derived
@@ -200,6 +303,13 @@ in 674 lines, in these places:
 
 Generating twice gives the same file, and extracting the layout from the generated
 board gives the same layout.
+
+The meanders on the 26 data lines were then replaced with KiCad tuning patterns (see
+[Length tuning](#length-tuning)). Since then F.Cu differs from the hand-made board in
+the meanders, and in the F.Cu ground fill around them. Every data line has the same
+length by KiCad's DRC, and the channel skew is the same, 112 ps. DRC finds the same
+problems apart from two dangling-track warnings on DIN8 and DIN10, which were bits of
+the old meanders and are gone.
 
 ## What the KiCad 11 API can't do yet
 
@@ -230,6 +340,14 @@ Found while writing the generator, with KiCad 11.0.0-rc1:
   the original `LogicAnalyzerV2.kicad_pro` back afterwards.
 - kipy's `check_version()` refuses a KiCad that is newer than the API it was built
   from, so the scripts don't call it.
+- A tuning pattern created through the API keeps the UUID it is given, but the tracks
+  it draws, and the tracks next to them that it redraws, get random UUIDs. The tracks
+  of a pattern are listed in its `members`.
+- The API gives a pattern's origin and end but not the bends of its baseline. The
+  extractor reads them from the board file (`base_line`).
+- A pattern's status says "tuned" when the copper is longer than the target (see
+  [Length tuning](#length-tuning)).
+- Meanders sometimes have 1–2 nm long tracks between them.
 - With the `kicad-nightly` packages, `kicad-cli` is a shell script that starts the real
   `kicad-cli`, and stopping the server stops only the script. `board_api.stop()` also
   stops the script's child processes.
@@ -244,4 +362,7 @@ Found while writing the generator, with KiCad 11.0.0-rc1:
 | `board_api.py` | Shared code: server start and stop, item calls, the board-file-only settings |
 | `layout_json.py` | KiCad API (protobuf) messages to and from the layout file's JSON |
 | `derived_uuids.py` | The UUIDs the generator gives items |
+| `tuning.py` | Tuning patterns: layout entries to API messages, UUIDs of generated tracks, lengths |
+| `tune_patterns.py` | Sets the patterns' amplitudes so every net comes out at its target length |
+| `convert_meanders.py` | Replaced the JITX meanders with tuning patterns (run once) |
 | `requirements.txt` | kicad-python version |

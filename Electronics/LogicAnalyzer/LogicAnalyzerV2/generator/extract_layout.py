@@ -35,6 +35,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import board_api as api  # noqa: E402
+import tuning  # noqa: E402
 from derived_uuids import child_uuids, field_uuid, footprint_uuid  # noqa: E402
 from layout_json import common_part, layer_name, remove_part, to_json  # noqa: E402
 from kipy.proto.board import board_commands_pb2 as BC  # noqa: E402
@@ -133,23 +134,52 @@ def with_defaults(items):
     return {'defaults': defaults, 'items': items}
 
 
+def get_tuning_patterns(kicad, doc):
+    """The board's tuning patterns. Other generated items (KiCad has none yet besides
+    tuning patterns) would need their own handling."""
+    cmd = EC.GetItems()
+    cmd.header.document.CopyFrom(doc)
+    cmd.types.append(KOT.KOT_PCB_GENERATOR)
+    out = []
+    for item in api.send(kicad, cmd, EC.GetItemsResponse).items:
+        if not item.Is(BT.TuningPattern.DESCRIPTOR):
+            raise SystemExit(f'the board has a generated item of type {item.TypeName()}, '
+                             'which this extractor does not handle')
+        msg = BT.TuningPattern()
+        item.Unpack(msg)
+        out.append(msg)
+    return out
+
+
+def pattern_entries(patterns, board_text):
+    """Layout entries for tuning patterns, and the order to write them in. Origin and
+    end are the baseline's first and last points; the tracks they made, their UUIDs
+    and the result of the last tuning are left out."""
+    in_file = tuning.read_patterns(board_text)
+    entries = []
+    for g in patterns:
+        m = BT.TuningPattern()
+        m.CopyFrom(g)
+        for name in ('id', 'parent', 'members', 'state', 'origin', 'end'):
+            m.ClearField(name)
+        extra = in_file[g.id.value]
+        entry = {'net': extra['net'], 'width': extra['width'], 'baseline': extra['baseline']}
+        entry.update(to_json(m))
+        entries.append(entry)
+    order = sorted(range(len(entries)), key=lambda k: item_order(entries[k]))
+    return order, entries
+
+
 # --------------------------------------------------------------- derived UUIDs
 
 UUID_TOKEN = re.compile(r'\(uuid "([0-9a-fA-F-]{36})"\)')
 
 
 def apply_uuids_to_board(board_text, uuid_map):
-    """Board file text with every item UUID replaced by its derived one."""
-    unmapped = set()
-
-    def sub(m):
-        new = uuid_map.get(m.group(1))
-        if new is None:
-            unmapped.add(m.group(1))
-            return m.group(0)
-        return f'(uuid "{new}")'
-
-    return UUID_TOKEN.sub(sub, board_text), unmapped
+    """Board file text with every item UUID replaced by its derived one, in the items
+    and in tuning patterns' member lists. Also returns the item UUIDs that have none."""
+    unmapped = {u for u in UUID_TOKEN.findall(board_text) if u not in uuid_map}
+    return tuning.replace_uuids(board_text, uuid_map), unmapped
 
 
 def drc_violations(board_text, pro_text, kicad_cli, tmp):
@@ -379,9 +409,16 @@ def main():
             uuid_map = {}
             layout['footprints'] = with_defaults([footprint_entry(f, uuid_map) for f in fps])
             counts = {'footprints': len(fps)}
+            patterns = get_tuning_patterns(kicad, doc)
+            generated = {m.value for g in patterns for m in g.members}
             board_items = {}
+            all_tracks = []
             for section, kind, cls in api.ITEM_KINDS:
                 items = api.get_items(kicad, doc, kind, cls)
+                if section in ('tracks', 'arcs'):
+                    all_tracks += items
+                    # The tracks a tuning pattern made: the generator has it make them again
+                    items = [i for i in items if i.id.value not in generated]
                 if not items:
                     continue
                 if section == 'groups':
@@ -393,6 +430,11 @@ def main():
                 board_items[section] = [items[k] for k in order]
                 layout[section] = with_defaults([entries[k] for k in order])
                 counts[section] = len(items)
+            if patterns:
+                order, entries = pattern_entries(patterns, board_text)
+                board_items[tuning.SECTION] = [patterns[k] for k in order]
+                layout[tuning.SECTION] = with_defaults([entries[k] for k in order])
+                counts[tuning.SECTION] = len(patterns)
         finally:
             api.stop(kicad)
 
@@ -403,6 +445,13 @@ def main():
             derived = api.layout_item_messages(layout, section, cls)
             for old, new in zip(board_items[section], derived):
                 uuid_map[old.id.value] = new.id.value
+    if tuning.SECTION in board_items:
+        by_id = {t.id.value: t for t in all_tracks}
+        for old, (_, new) in zip(board_items[tuning.SECTION], tuning.pattern_messages(layout)):
+            uuid_map[old.id.value] = new.id.value
+            members = [by_id[m.value] for m in old.members if m.value in by_id]
+            for k, t in enumerate(tuning.order_members(members, old.origin)):
+                uuid_map[t.id.value] = tuning.member_uuid(new.id.value, k)
 
     with open(args.output, 'w', encoding='utf-8', newline='\n') as f:
         f.write(dumps_layout(layout))
