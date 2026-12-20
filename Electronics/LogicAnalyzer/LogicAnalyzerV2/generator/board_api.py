@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import signal
+import subprocess
 
 from kipy import KiCad
 from kipy.proto.common.types import LibraryType
@@ -79,6 +80,14 @@ def ref_sort_key(ref):
     """C2 before C10; references without a number (G***) last."""
     m = re.fullmatch(r'([A-Za-z_]+)(\d+)', ref)
     return (0, m.group(1), int(m.group(2))) if m else (1, ref, 0)
+
+
+def check_unique_references(refs):
+    """Footprint UUIDs are derived from references, so references must be unique."""
+    dupes = sorted({r for r in refs if refs.count(r) > 1}, key=ref_sort_key)
+    if dupes:
+        raise SystemExit('footprint references must be unique (UUIDs are derived from '
+                         'them); annotate the board first: ' + ', '.join(dupes))
 
 
 def find_kicad_cli(hint=None):
@@ -286,3 +295,34 @@ def write_file_only_settings(board_text, settings):
         if n == 0:
             plot = plot[:-1].rstrip() + f'\n({key} {value})\n)'
     return board_text[:lo] + plot + board_text[hi:]
+
+
+def version_line(text):
+    return re.search(r'\(version \d+\)', text).group(0)
+
+
+def resave(board_text, kicad_cli, tmp):
+    """`board_text` as KiCad saves it (with `kicad-cli pcb upgrade`), with LF endings."""
+    path = os.path.join(tmp, 'resave.kicad_pcb')
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(board_text)
+    subprocess.run([kicad_cli, 'pcb', 'upgrade', '--force', path], check=True,
+                   stdout=subprocess.DEVNULL)
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def keep_format_version(new_text, old_text, kicad_cli, tmp):
+    """`new_text` (saved by this KiCad) with the format version of `old_text`, if this
+    KiCad saves `old_text` unchanged apart from its version line: then it writes the
+    same format for what the board holds, and an older KiCad 11 can still open it.
+    Otherwise `new_text` is returned as it is. Both texts have LF endings."""
+    old_version, kicad_version = version_line(old_text), version_line(new_text)
+    if old_version == kicad_version:
+        return new_text
+    unchanged = resave(old_text, kicad_cli, tmp)
+    if unchanged.replace(version_line(unchanged), old_version, 1) == old_text:
+        return new_text.replace(kicad_version, old_version, 1)
+    print(f'note: the board is in the file format of this KiCad, {kicad_version}, '
+          f'not {old_version}')
+    return new_text

@@ -19,16 +19,23 @@ Steps:
 
 Usage:
     python3 generator/generate_board.py [--layout board_layout.json] [--out DIR]
-                                        [--refill-zones] [--replace-board]
+                                        [--refill-zones] [--replace-board | --check]
 
 --out defaults to generator/out. --replace-board then copies the generated board over
-the project's LogicAnalyzerV2.kicad_pcb, keeping that file's line endings.
+the project's LogicAnalyzerV2.kicad_pcb, keeping that file's line endings; --check
+compares the two instead, and exits with status 1 if they differ.
+
+The generated board keeps the format version of the project's board when this KiCad
+writes that format for it (see board_api.keep_format_version), so the KiCad 11 the
+project's board was saved with can open it.
 """
 import argparse
+import difflib
 import json
 import os
 import shutil
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -179,6 +186,7 @@ def place_from_library(kicad, board, entry):
 def place_footprints(kicad, board, section):
     defaults = section.get('defaults', {})
     entries = [merge(defaults, e) for e in section['items']]
+    api.check_unique_references([e['ref'] for e in entries])
     placed = [place_from_library(kicad, board, e) for e in entries]
     final = [build_footprint(p, e) for p, e in zip(placed, entries)]
     doc = board._doc
@@ -262,7 +270,27 @@ def generate(layout, out_dir, kicad_cli, refill=False):
     for name in os.listdir(out_dir):
         if name.endswith('.lck'):
             os.remove(os.path.join(out_dir, name))
+    keep_project_board_version(board_path, kicad_cli)
     return board_path
+
+
+def keep_project_board_version(board_path, kicad_cli):
+    """Give the generated board the format version of the project's board, if this
+    KiCad writes that format for it, so the KiCad 11 that saved the project's board
+    can open the generated one too (KiCad refuses files of a newer format version)."""
+    project_board = os.path.join(api.PROJECT_DIR, api.NAME + '.kicad_pcb')
+    if not os.path.exists(project_board):
+        return
+    with open(project_board, encoding='utf-8') as f:
+        old_text = f.read()
+    with open(board_path, encoding='utf-8') as f:
+        text = f.read()
+    with tempfile.TemporaryDirectory(prefix='generate-board-') as tmp:
+        new_text = api.keep_format_version(text, old_text, kicad_cli, tmp)
+    if new_text != text:
+        with open(board_path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(new_text)
+        print(f'Kept the format version of the project board, {api.version_line(new_text)}')
 
 
 def replace_board(generated, target):
@@ -272,6 +300,25 @@ def replace_board(generated, target):
         text = f.read()
     with open(target, 'w', encoding='utf-8', newline='\r\n' if crlf else '\n') as f:
         f.write(text)
+
+
+def check_board(generated, target, max_lines=60):
+    """Print how the project's board differs from the generated one. True if it doesn't."""
+    with open(generated, encoding='utf-8') as f:
+        new = f.read().splitlines()
+    with open(target, encoding='utf-8') as f:
+        old = f.read().splitlines()
+    if new == old:
+        print(f'{os.path.relpath(target)} is what the generator makes from the layout')
+        return True
+    diff = list(difflib.unified_diff(old, new, os.path.relpath(target),
+                                     os.path.relpath(generated), lineterm=''))
+    changed = sum(1 for line in diff[2:] if line[:1] in '+-')
+    print('\n'.join(diff[:max_lines]))
+    if len(diff) > max_lines:
+        print(f'... ({len(diff) - max_lines} more diff lines)')
+    print(f'{os.path.relpath(target)} differs from the generated board in {changed} lines')
+    return False
 
 
 def main():
@@ -284,7 +331,12 @@ def main():
                     help='fill all zones again instead of using the fills in the layout')
     ap.add_argument('--replace-board', action='store_true',
                     help="copy the generated board over the project's .kicad_pcb")
+    ap.add_argument('--check', action='store_true',
+                    help="compare the project's .kicad_pcb with the generated board; "
+                         'exit status 1 if they differ')
     args = ap.parse_args()
+    if args.check and args.replace_board:
+        ap.error('--check and --replace-board exclude each other')
 
     with open(args.layout, encoding='utf-8') as f:
         layout = json.load(f)
@@ -293,10 +345,12 @@ def main():
         raise SystemExit('--out must not be the project folder; use --replace-board')
     board = generate(layout, out_dir, api.find_kicad_cli(args.kicad_cli), args.refill_zones)
     print(f'Wrote {os.path.relpath(board)}')
+    target = os.path.join(api.PROJECT_DIR, api.NAME + '.kicad_pcb')
     if args.replace_board:
-        target = os.path.join(api.PROJECT_DIR, api.NAME + '.kicad_pcb')
         replace_board(board, target)
         print(f'Replaced {os.path.relpath(target)}')
+    if args.check and not check_board(board, target):
+        sys.exit(1)
 
 
 if __name__ == '__main__':

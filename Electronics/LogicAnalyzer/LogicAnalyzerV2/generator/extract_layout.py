@@ -201,21 +201,6 @@ def repoint_exclusions(pro_text, uuid_map, violations):
     return json.dumps(project, indent=2, ensure_ascii=False) + '\n', len(exclusions), problems
 
 
-def _version_line(text):
-    return re.search(r'\(version \d+\)', text).group(0)
-
-
-def resave(board_text, kicad_cli, tmp):
-    """`board_text` as KiCad saves it (with `kicad-cli pcb upgrade`), with LF endings."""
-    path = os.path.join(tmp, 'resave.kicad_pcb')
-    with open(path, 'w', encoding='utf-8', newline='') as f:
-        f.write(board_text)
-    subprocess.run([kicad_cli, 'pcb', 'upgrade', '--force', path], check=True,
-                   stdout=subprocess.DEVNULL)
-    with open(path, encoding='utf-8') as f:
-        return f.read()
-
-
 def derive_uuids(board, board_text, uuid_map, kicad_cli):
     """Rewrite `board` and its project's DRC exclusions to the derived UUIDs.
 
@@ -233,16 +218,11 @@ def derive_uuids(board, board_text, uuid_map, kicad_cli):
         with open(pro, encoding='utf-8', newline='') as f:
             pro_text = f.read()
     with tempfile.TemporaryDirectory(prefix='derive-uuids-') as tmp:
-        unchanged = resave(lf_text, kicad_cli, tmp)
-        new_text = resave(new_text, kicad_cli, tmp)
+        new_text = api.resave(new_text, kicad_cli, tmp)
+        new_text = api.keep_format_version(new_text, lf_text, kicad_cli, tmp)
         if pro_text is not None:
             violations = drc_violations(new_text, pro_text, kicad_cli, tmp)
             pro_text, n, problems = repoint_exclusions(pro_text, uuid_map, violations)
-    old_version, kicad_version = _version_line(lf_text), _version_line(unchanged)
-    if unchanged.replace(kicad_version, old_version, 1) == lf_text:
-        new_text = new_text.replace(kicad_version, old_version, 1)
-    elif old_version != kicad_version:
-        print(f'note: the board is now in the file format of this KiCad, {kicad_version}')
     if '\r\n' in board_text:
         new_text = new_text.replace('\n', '\r\n')
 
@@ -395,6 +375,7 @@ def main():
             }
             fps = api.get_items(kicad, doc, KOT.KOT_PCB_FOOTPRINT, BT.FootprintInstance)
             fps.sort(key=lambda f: api.ref_sort_key(f.reference_field.text.text.text))
+            api.check_unique_references([f.reference_field.text.text.text for f in fps])
             uuid_map = {}
             layout['footprints'] = with_defaults([footprint_entry(f, uuid_map) for f in fps])
             counts = {'footprints': len(fps)}

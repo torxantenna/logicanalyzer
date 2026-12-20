@@ -59,13 +59,13 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
 `generator/generate_board.py` builds the board through the KiCad 11 API from the
 schematic, the footprint libraries and `generator/board_layout.json`, which holds the
 board setup, placement, tracks, vias, zones and drawings. `generator/extract_layout.py`
-writes that file from a board. The generated board has the same Gerbers, drill files,
-netlist, BOM, placement, ERC, DRC and channel skew as `LogicAnalyzerV2.kicad_pcb`, which
-stays the source of truth. Item UUIDs are derived from the items, and the board has
-the same ones: after editing it in KiCad, run `generator/extract_layout.py --derive-uuids`,
-which also keeps the DRC exclusions pointing at the right items. See
-[generator/README.md](generator/README.md) for setup, what differs in the board file,
-and what the API can't do yet.
+writes that file from a board. The committed `LogicAnalyzerV2.kicad_pcb` is the
+generator's output, and `generator/generate_board.py --check` confirms it still is.
+Item UUIDs are derived from the items. After editing the board in KiCad, run
+`generator/extract_layout.py --derive-uuids`, which gives new items their derived UUIDs,
+updates the layout file and keeps the DRC exclusions pointing at the right items. See
+[generator/README.md](generator/README.md) for setup, how to change the board, how the
+generated board differs from the hand-made one, and what the API can't do yet.
 
 ## Checking a KiCad upgrade
 

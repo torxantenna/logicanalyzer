@@ -9,12 +9,12 @@ KiCad 11 IPC API through a headless `kicad-cli api-server`:
 - `board_layout.json`, which provides everything else: board setup, footprint placement,
   tracks, vias, zones and drawings.
 
-`extract_layout.py` writes `board_layout.json` from a board. It was written from the
-current `LogicAnalyzerV2.kicad_pcb`, and the generated board matches it (see
-[What the generated board looks like](#what-the-generated-board-looks-like)).
+`extract_layout.py` writes `board_layout.json` from a board.
 
-`LogicAnalyzerV2.kicad_pcb` is still the source of truth. Nothing here changes it unless
-you run the generator with `--replace-board`.
+The committed `LogicAnalyzerV2.kicad_pcb` is the generator's output: generating from the
+committed layout gives the same file, byte for byte apart from line endings, and
+`generate_board.py --check` confirms it. The board can still be edited in KiCad; see
+[Changing the board](#changing-the-board).
 
 ## Setup
 
@@ -45,35 +45,71 @@ Generate the board into `generator/out/`, a full copy of the project:
 .venv/bin/python generator/generate_board.py
 ```
 
-Compare it with the project's board: Gerbers and drill files by shape, netlist, BOM,
-placement, ERC, DRC and channel skew.
+Check that the project's board is what the generator makes (exit status 1, and the
+first lines of the diff, if not):
+
+```bash
+.venv/bin/python generator/generate_board.py --check
+```
+
+Generate the board and copy it over `LogicAnalyzerV2.kicad_pcb`, keeping that file's
+CRLF line endings:
+
+```bash
+.venv/bin/python generator/generate_board.py --replace-board
+```
+
+Compare a generated board with the project's board by what KiCad makes from them:
+Gerbers and drill files by shape, netlist, BOM, placement, ERC, DRC and channel skew.
 
 ```bash
 python3 scripts/compare_kicad_versions.py --new generator/out --ref-cli kicad-cli --new-cli kicad-cli
 ```
 
-Write the layout file again after editing the board in KiCad, and give the board's items
-the UUIDs the generator derives (see [UUIDs](#uuids)):
+Options:
+
+- `generate_board.py --refill-zones` fills the zones again instead of using the fills
+  stored in the layout. Use it after changing tracks or zones in the layout file.
+- `extract_layout.py --no-zone-fills` leaves the fills out of the layout file (about
+  half its size); the generator then fills the zones.
+
+The generated board keeps the file format version of the project's board (20261031,
+KiCad 11.0.0-rc1) when the KiCad running the generator writes that same format for it:
+the generator checks that saving the project's board changes nothing but the version
+line. KiCad refuses to open a file with a newer format version, and nightly builds
+write newer ones (20261217 for build 57c10c0b43~192) without changing the format of
+anything this board has.
+
+A run takes about 6 seconds. The server loads every footprint library in the library
+tables and needs about 1.6 GB of memory with KiCad's standard library installed.
+
+## Changing the board
+
+Either way, the committed board ends up as the generator's output.
+
+In KiCad: edit and save `LogicAnalyzerV2.kicad_pcb`, then write the layout file again
+and give the new items the UUIDs the generator derives (see [UUIDs](#uuids)), and check
+that the generator reproduces the board:
 
 ```bash
 .venv/bin/python generator/extract_layout.py --derive-uuids
 ```
 
-Without `--derive-uuids` only the layout file is written, and items you added in KiCad
-keep KiCad's random UUIDs in the board, so the board and a generated one disagree on
-them.
+```bash
+.venv/bin/python generator/generate_board.py --check
+```
 
-Options:
+If `--check` reports differences, the board has something the layout file doesn't
+capture, such as a footprint changed on the board but not in its library (the
+generator places footprints from the libraries). Put the change in the library or the
+layout file, or accept the generator's version with `--replace-board`.
 
-- `generate_board.py --refill-zones` fills the zones again instead of using the fills
-  stored in the layout. Use it after changing tracks or zones in the layout file.
-- `generate_board.py --replace-board` copies the generated board over
-  `LogicAnalyzerV2.kicad_pcb`, keeping that file's CRLF line endings.
-- `extract_layout.py --no-zone-fills` leaves the fills out of the layout file (about
-  half its size); the generator then fills the zones.
+In the layout file: edit `board_layout.json`, then run `generate_board.py
+--replace-board`, with `--refill-zones` if tracks or zones changed.
 
-A run takes about 6 seconds. The server loads every footprint library in the library
-tables and needs about 1.6 GB of memory with KiCad's standard library installed.
+Footprint references must be unique: both scripts stop if two footprints share one,
+because footprint UUIDs are derived from references. Groups aren't supported yet;
+`extract_layout.py` stops if the board has any.
 
 ## The layout file
 
@@ -122,8 +158,13 @@ items by UUID: there are two, silkscreen overlaps between J1's and D1's referenc
 their footprint outlines. And KiCad saves items in an order that depends on their UUIDs,
 so random UUIDs would reorder most of the board file on every run.
 
-`LogicAnalyzerV2.kicad_pcb` has the derived UUIDs too, so it and a generated board agree.
-`extract_layout.py --derive-uuids` keeps it that way after editing in KiCad:
+KiCad gives items it creates random (version 4) UUIDs. The derived ones are version 5
+UUIDs (RFC 4122, SHA-1 of a name in a fixed namespace), in the same format, and KiCad
+reads, keeps and writes them like any other: KiCad 11.0.0-rc1 runs DRC on the board
+with both exclusions applied, and saves it unchanged.
+
+After editing the board in KiCad, `extract_layout.py --derive-uuids` gives the items
+KiCad added their derived UUIDs:
 
 1. It replaces every UUID in the board file with the derived one and has KiCad save the
    board again, to put the items in KiCad's order. If saving the unchanged board would
@@ -137,12 +178,15 @@ so random UUIDs would reorder most of the board file on every run.
 
 Running it again changes nothing.
 
-## What the generated board looks like
+## How the generated board differs from the hand-made one
 
-Checked with KiCad 11.0.0-rc1 (build 57c10c0b43~192). `compare_kicad_versions.py`
-reports no differences: every Gerber layer and drill file has the same shapes, and the
-netlist, BOM, placement file, ERC, DRC and channel skew (112 ps) are the same. The
-board file itself differs from the original in these places:
+The hand-made board was replaced with the generated one after the switch to derived
+UUIDs. Checked with KiCad 11.0.0-rc1 and with build 57c10c0b43~192:
+`compare_kicad_versions.py` reports no differences, so every Gerber layer and drill
+file has the same shapes, and the netlist, BOM, placement file, ERC, DRC (both
+exclusions applied) and channel skew (112 ps) are the same. 11.0.0-rc1 opens the
+generated board and saves it unchanged. The board file differs from the hand-made one
+in 674 lines, in these places:
 
 - Footprints are linked to their schematic symbols (`path`, `sheetname`,
   `sheetfile`, unit metadata), and pads have `pinfunction` and `pintype`. This is the
@@ -154,8 +198,8 @@ board file itself differs from the original in these places:
 - 8 polygons drawn in footprints and one board polygon no longer repeat their first
   point at the end. The shapes are the same.
 
-Generating twice gives the same file, and extracting the layout from a generated board
-gives the same layout. The DRC exclusions apply to both boards.
+Generating twice gives the same file, and extracting the layout from the generated
+board gives the same layout.
 
 ## What the KiCad 11 API can't do yet
 
@@ -196,7 +240,7 @@ Found while writing the generator, with KiCad 11.0.0-rc1:
 | --- | --- |
 | `generate_board.py` | Builds the board from the schematic, the libraries and the layout file |
 | `extract_layout.py` | Writes the layout file from a board |
-| `board_layout.json` | The layout of `LogicAnalyzerV2.kicad_pcb` |
+| `board_layout.json` | The board layout the generator builds `LogicAnalyzerV2.kicad_pcb` from |
 | `board_api.py` | Shared code: server start and stop, item calls, the board-file-only settings |
 | `layout_json.py` | KiCad API (protobuf) messages to and from the layout file's JSON |
 | `derived_uuids.py` | The UUIDs the generator gives items |
