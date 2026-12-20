@@ -12,6 +12,8 @@ from kipy.proto.common.commands import editor_commands_pb2 as EC
 from kipy.proto.common.types import KiCadObjectType as KOT
 from kipy.util import pack_any, unpack_any as unpack
 
+from derived_uuids import item_uuids
+from layout_json import from_json, merge
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(HERE)
@@ -54,6 +56,19 @@ def has_uuid(any_item):
         return False
     field = unpack(any_item).DESCRIPTOR.fields_by_name.get('id')
     return field is not None and field.message_type.full_name == 'kiapi.common.types.KIID'
+
+
+def layout_item_messages(layout, section, cls):
+    """The items of a layout section as API messages, each with its UUID: the layout's
+    "id" if it has one, otherwise one derived from the item (see derived_uuids.py)."""
+    data = layout.get(section)
+    if not data:
+        return []
+    messages = [from_json(merge(data.get('defaults'), item), cls()) for item in data['items']]
+    for msg, uuid in zip(messages, item_uuids(section, messages)):
+        if not msg.id.value:
+            msg.id.value = uuid
+    return messages
 
 
 def is_copper(layer):

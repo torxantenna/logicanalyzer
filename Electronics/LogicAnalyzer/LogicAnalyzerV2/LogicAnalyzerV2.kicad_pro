@@ -168,10 +168,10 @@
             "error_type": "DRCET_SILK_CLEARANCE",
             "items": [
               {
-                "value": "d095b2e9-e18b-9ac1-1093-147a759ae85a"
+                "value": "9bd9ed85-e5e3-5bec-894a-be2964fb7edd"
               },
               {
-                "value": "f844dfab-d124-2af9-7180-baadf3719641"
+                "value": "fa5b1bd7-f68b-53d8-a048-87b820615360"
               }
             ],
             "marker_type": "MT_DRC",
@@ -186,15 +186,15 @@
             "error_type": "DRCET_SILK_CLEARANCE",
             "items": [
               {
-                "value": "8fdd170a-1c56-604a-8bbf-107745e3573d"
+                "value": "bf02a57f-d909-533e-841a-8379a7289ab7"
               },
               {
-                "value": "e7f75759-7378-f925-b235-83f2671fba3c"
+                "value": "bf72513b-6c45-57a5-b283-3cf82d0d7cd5"
               }
             ],
             "marker_type": "MT_DRC",
             "position": {
-              "x_nm": "136115062",
+              "x_nm": "136034803",
               "y_nm": "81024697"
             }
           }

@@ -52,11 +52,16 @@ placement, ERC, DRC and channel skew.
 python3 scripts/compare_kicad_versions.py --new generator/out --ref-cli kicad-cli --new-cli kicad-cli
 ```
 
-Write the layout file again after editing the board in KiCad:
+Write the layout file again after editing the board in KiCad, and give the board's items
+the UUIDs the generator derives (see [UUIDs](#uuids)):
 
 ```bash
-.venv/bin/python generator/extract_layout.py
+.venv/bin/python generator/extract_layout.py --derive-uuids
 ```
+
+Without `--derive-uuids` only the layout file is written, and items you added in KiCad
+keep KiCad's random UUIDs in the board, so the board and a generated one disagree on
+them.
 
 Options:
 
@@ -78,7 +83,7 @@ names (`F.Cu`, `User.1`). Values that all items of a kind share are in the secti
 `defaults`, and items list only what varies. Tracks, arcs and vias take one line each:
 
 ```json
-{"id": "1d5d16ef-…", "start": [121.084714, 93.523911], "end": [121.222799, 93.499949], "width": 0.13, "layer": "F.Cu", "net": "/DIN1"}
+{"start": [121.084714, 93.523911], "end": [121.222799, 93.499949], "width": 0.13, "layer": "F.Cu", "net": "/DIN1"}
 ```
 
 Items are the KiCad API's protobuf messages (`kiapi.board.types.Track` and so on),
@@ -89,14 +94,48 @@ written by `layout_json.py`. Any field the API has can be added.
   "Board Edge") and Gerber and SVG plot options. The API can't set these, so the
   generator writes them into the board file and opens it again.
 - `footprints`: library, position, orientation, side, lock state, attributes, and the
-  formatting of every field. Field positions are relative to the footprint.
-  `child_ids` holds the UUIDs of the library footprint's pads and drawings, in library
-  order.
-- `shapes`, `texts`, `tracks`, `arcs`, `vias`, `zones`: as KiCad has them, with UUIDs
-  and zone fills.
+  formatting of every field, sorted by reference. Field positions are relative to the
+  footprint.
+- `shapes`, `texts`, `tracks`, `arcs`, `vias`, `zones`: as KiCad has them, with zone
+  fills, sorted by net, then layer. Closed outlines don't repeat their first point at
+  the end; KiCad drops that point when the API creates them.
 
-UUIDs are kept throughout, so the DRC exclusions in `LogicAnalyzerV2.kicad_pro` (two
-silkscreen overlaps, which refer to a footprint field and a footprint line) still apply.
+The file has no UUIDs: the generator derives them.
+
+## UUIDs
+
+The generator gives every item a UUID derived from what it is (`derived_uuids.py`), so
+generating twice gives the same file, and only what changed in the layout changes in
+the board:
+
+- a footprint's from its reference (`footprint/U3`);
+- a pad's from the reference, pad number, and which pad with that number it is;
+- the footprint's other drawings and texts from the reference, item type and index;
+- a field's from the reference and field name;
+- every other item from its content in the layout file (zone fills left out). Editing
+  a track gives it a new UUID; adding or removing one changes no other.
+
+An `"id"` written into an item in the layout file is used instead.
+
+UUIDs matter for two things here. DRC exclusions in `LogicAnalyzerV2.kicad_pro` refer to
+items by UUID: there are two, silkscreen overlaps between J1's and D1's reference and
+their footprint outlines. And KiCad saves items in an order that depends on their UUIDs,
+so random UUIDs would reorder most of the board file on every run.
+
+`LogicAnalyzerV2.kicad_pcb` has the derived UUIDs too, so it and a generated board agree.
+`extract_layout.py --derive-uuids` keeps it that way after editing in KiCad:
+
+1. It replaces every UUID in the board file with the derived one and has KiCad save the
+   board again, to put the items in KiCad's order. If saving the unchanged board would
+   change nothing but the file format version, the board keeps its version, so that the
+   KiCad 11 it was saved with can still open it.
+2. It points the DRC exclusions at the new UUIDs. An exclusion matches a DRC marker by
+   its items, in order, and its position, and both depend on the UUIDs (KiCad lists the
+   items in UUID order, and the position depends on that order). So it runs DRC on the
+   rewritten board and takes each exclusion's item order and position from the
+   violation with the same items. D1's marker moved by 0.08 mm this way.
+
+Running it again changes nothing.
 
 ## What the generated board looks like
 
@@ -115,8 +154,8 @@ board file itself differs from the original in these places:
 - 8 polygons drawn in footprints and one board polygon no longer repeat their first
   point at the end. The shapes are the same.
 
-Generating twice gives the same file. Extracting the layout from a generated board
-gives the same layout, apart from that polygon point.
+Generating twice gives the same file, and extracting the layout from a generated board
+gives the same layout. The DRC exclusions apply to both boards.
 
 ## What the KiCad 11 API can't do yet
 
@@ -134,7 +173,7 @@ Found while writing the generator, with KiCad 11.0.0-rc1:
   creates footprints and then updates them.
 - `PlaceFootprintFromLibrary` gives the footprint a new UUID, which can't be changed
   afterwards. The generator places each footprint (to get its pads and drawings where
-  they belong), removes it, and creates it again with the layout's UUID.
+  they belong), removes it, and creates it again with the derived UUID.
 - A footprint created from a library definition isn't moved to its position: the
   definition's coordinates are taken as board coordinates. Changing a footprint's
   orientation through the API doesn't move its pads either. This is why footprints are
@@ -160,4 +199,5 @@ Found while writing the generator, with KiCad 11.0.0-rc1:
 | `board_layout.json` | The layout of `LogicAnalyzerV2.kicad_pcb` |
 | `board_api.py` | Shared code: server start and stop, item calls, the board-file-only settings |
 | `layout_json.py` | KiCad API (protobuf) messages to and from the layout file's JSON |
+| `derived_uuids.py` | The UUIDs the generator gives items |
 | `requirements.txt` | kicad-python version |

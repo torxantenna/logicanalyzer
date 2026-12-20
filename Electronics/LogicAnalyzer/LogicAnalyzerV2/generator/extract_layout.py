@@ -7,29 +7,35 @@ footprint libraries to rebuild the board:
 - setup: page, title block, enabled layers, origins, plot settings, and the few settings
   the API can't set (stackup, layer user names, Gerber/SVG plot options), which the
   generator writes into the board file directly.
-- footprints: library, placement, lock state, attributes, field formatting, and the
-  UUIDs of the footprint's pads and drawings. Pads, drawings and 3D models come from
-  the library, field values and nets from the schematic.
+- footprints: library, placement, lock state, attributes and field formatting. Pads,
+  drawings and 3D models come from the library, field values and nets from the
+  schematic.
 - every other board item (tracks, arcs, vias, zones, drawings, texts, ...), as the API
   describes it, zone fills included. With --no-zone-fills the fills are left out and
   the generator fills the zones again.
 
 Items of a kind keep only what varies between them; what they all share is in that
-kind's "defaults".
+kind's "defaults". UUIDs are left out: the generator derives them (derived_uuids.py).
+With --derive-uuids the board itself gets those UUIDs too, and the project's DRC
+exclusions are pointed at them, so that the board and a generated one agree.
 
 Usage:
     python3 generator/extract_layout.py [board.kicad_pcb] [-o board_layout.json]
+                                        [--no-zone-fills] [--derive-uuids]
 """
 import argparse
 import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import board_api as api  # noqa: E402
+from derived_uuids import child_uuids, field_uuid, footprint_uuid  # noqa: E402
 from layout_json import common_part, layer_name, remove_part, to_json  # noqa: E402
 from kipy.proto.board import board_commands_pb2 as BC  # noqa: E402
 from kipy.proto.board import board_types_pb2 as BT  # noqa: E402
@@ -53,50 +59,203 @@ def footprint_fields(fp):
     return fields
 
 
-def footprint_entry(fp):
+def footprint_entry(fp, uuid_map):
+    """The layout entry for footprint `fp`. Adds the footprint's UUIDs, and those of its
+    fields, pads and drawings, to `uuid_map` (board UUID -> derived UUID)."""
     ref = fp.reference_field.text.text.text
     lib = f'{fp.definition.id.library_nickname}:{fp.definition.id.entry_name}'
+    uuid_map[fp.id.value] = footprint_uuid(ref)
     fields = []
     for field in footprint_fields(fp):
+        uuid_map[field.text.id.value] = field_uuid(ref, field.name)
         f = BT.Field()
         f.CopyFrom(field)
         f.ClearField('id')
+        f.text.ClearField('id')
         f.text.ClearField('parent')
         # Field positions relative to the footprint, so moving it moves them too
         pos = f.text.text.position
         pos.x_nm -= fp.position.x_nm
         pos.y_nm -= fp.position.y_nm
         fields.append(to_json(f))
-    child_ids = [api.unpack(item).id.value for item in fp.definition.items
-                 if api.has_uuid(item)]
+    children = [api.unpack(item) for item in fp.definition.items if api.has_uuid(item)]
+    for child, uuid in zip(children, child_uuids(ref, children)):
+        uuid_map[child.id.value] = uuid
 
     inst = BT.FootprintInstance()
     inst.CopyFrom(fp)
-    for name in ('definition', 'parent') + STANDARD_FIELDS + SCHEMATIC_LINKS:
+    for name in ('id', 'definition', 'parent') + STANDARD_FIELDS + SCHEMATIC_LINKS:
         inst.ClearField(name)
     entry = {'ref': ref, 'lib': lib}
     entry.update(to_json(inst))
     entry['fields'] = fields
-    entry['child_ids'] = child_ids
     return entry
+
+
+def drop_closing_points(msg):
+    """Drop the last point of closed outlines that repeat their first point, as KiCad
+    does when the API creates them, so the layout holds what the generator gets."""
+    for field, value in msg.ListFields():
+        if field.type != field.TYPE_MESSAGE or field.message_type.GetOptions().map_entry:
+            continue
+        for sub in (value if field.label == field.LABEL_REPEATED else [value]):
+            if sub.DESCRIPTOR.full_name == 'kiapi.common.types.PolyLine':
+                nodes = sub.nodes
+                if (sub.closed and len(nodes) > 2 and nodes[0].HasField('point')
+                        and nodes[-1].HasField('point') and nodes[0].point == nodes[-1].point):
+                    del nodes[-1]
+            else:
+                drop_closing_points(sub)
 
 
 def item_entry(msg, keep_fills=True):
     m = type(msg)()
     m.CopyFrom(msg)
-    if m.DESCRIPTOR.fields_by_name.get('parent'):
-        m.ClearField('parent')
+    for name in ('id', 'parent'):
+        if name in m.DESCRIPTOR.fields_by_name:
+            m.ClearField(name)
     if isinstance(m, BT.Zone) and not keep_fills:
         m.ClearField('filled_polygons')
+    drop_closing_points(m)
     return to_json(m)
+
+
+def item_order(entry):
+    """Sort key for board items: by net, then layer, then content."""
+    layer = entry.get('layer') or ','.join(entry.get('layers', []))
+    return (entry.get('net', ''), layer, json.dumps(entry, sort_keys=True))
 
 
 def with_defaults(items):
     defaults = common_part(items) or {}
-    defaults.pop('id', None)
     for item in items:
         remove_part(item, defaults)
     return {'defaults': defaults, 'items': items}
+
+
+# --------------------------------------------------------------- derived UUIDs
+
+UUID_TOKEN = re.compile(r'\(uuid "([0-9a-fA-F-]{36})"\)')
+
+
+def apply_uuids_to_board(board_text, uuid_map):
+    """Board file text with every item UUID replaced by its derived one."""
+    unmapped = set()
+
+    def sub(m):
+        new = uuid_map.get(m.group(1))
+        if new is None:
+            unmapped.add(m.group(1))
+            return m.group(0)
+        return f'(uuid "{new}")'
+
+    return UUID_TOKEN.sub(sub, board_text), unmapped
+
+
+def drc_violations(board_text, pro_text, kicad_cli, tmp):
+    """DRC violations of a board, excluded ones included, from `kicad-cli pcb drc`."""
+    board = os.path.join(tmp, 'drc.kicad_pcb')
+    with open(board, 'w', encoding='utf-8', newline='') as f:
+        f.write(board_text)
+    with open(os.path.join(tmp, 'drc.kicad_pro'), 'w', encoding='utf-8', newline='') as f:
+        f.write(pro_text)
+    report = os.path.join(tmp, 'drc.json')
+    subprocess.run([kicad_cli, 'pcb', 'drc', '--format', 'json', '--severity-all',
+                    '--severity-exclusions', '-o', report, board],
+                   check=True, stdout=subprocess.DEVNULL)
+    with open(report, encoding='utf-8') as f:
+        return json.load(f)['violations']
+
+
+def repoint_exclusions(pro_text, uuid_map, violations):
+    """Project file text with the DRC exclusions pointing at the derived UUIDs.
+
+    An exclusion matches a DRC marker by its items, in order, and its position, and
+    both can change with the UUIDs (KiCad orders the items by UUID, and the position
+    depends on that order). So each exclusion takes its items' order and its position
+    from the DRC violation of the regenerated board that has the same items."""
+    project = json.loads(pro_text)
+    exclusions = project['board']['design_settings'].get('drc_exclusions', [])
+    by_items = {}
+    for v in violations:
+        by_items.setdefault(frozenset(i['uuid'] for i in v['items']), []).append(v)
+    problems = []
+    for e in exclusions:
+        marker = e.get('marker', {})
+        olds = [item['value'] for item in marker.get('items', [])]
+        if any(u not in uuid_map for u in olds):
+            problems.append(f'{marker.get("error_type")}: refers to items not on the board')
+            continue
+        news = [uuid_map[u] for u in olds]
+        found = by_items.get(frozenset(news), [])
+        if len(found) != 1:
+            problems.append(f'{marker.get("error_type")}: {len(found)} DRC violations have '
+                            'its items; pointed at them in the same order')
+            marker['items'] = [{'value': u} for u in news]
+            continue
+        v = found[0]
+        marker['items'] = [{'value': i['uuid']} for i in v['items']]
+        marker['position'] = {'x_nm': str(round(v['pos']['x'] * 1_000_000)),
+                              'y_nm': str(round(v['pos']['y'] * 1_000_000))}
+    # KiCad writes the project file like this
+    return json.dumps(project, indent=2, ensure_ascii=False) + '\n', len(exclusions), problems
+
+
+def _version_line(text):
+    return re.search(r'\(version \d+\)', text).group(0)
+
+
+def resave(board_text, kicad_cli, tmp):
+    """`board_text` as KiCad saves it (with `kicad-cli pcb upgrade`), with LF endings."""
+    path = os.path.join(tmp, 'resave.kicad_pcb')
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(board_text)
+    subprocess.run([kicad_cli, 'pcb', 'upgrade', '--force', path], check=True,
+                   stdout=subprocess.DEVNULL)
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def derive_uuids(board, board_text, uuid_map, kicad_cli):
+    """Rewrite `board` and its project's DRC exclusions to the derived UUIDs.
+
+    KiCad saves items in an order that depends on their UUIDs, so the board is saved
+    again by KiCad afterwards. It keeps its format version if a save of the unchanged
+    board changes nothing but that (so an older KiCad 11 can still open it)."""
+    new_text, unmapped = apply_uuids_to_board(board_text, uuid_map)
+    if unmapped:
+        raise SystemExit(f'{len(unmapped)} UUIDs in the board have no derived UUID, '
+                         f'e.g. {sorted(unmapped)[0]}; nothing was changed')
+    lf_text = board_text.replace('\r\n', '\n')
+    pro = os.path.splitext(board)[0] + '.kicad_pro'
+    pro_text = None
+    if os.path.exists(pro):
+        with open(pro, encoding='utf-8', newline='') as f:
+            pro_text = f.read()
+    with tempfile.TemporaryDirectory(prefix='derive-uuids-') as tmp:
+        unchanged = resave(lf_text, kicad_cli, tmp)
+        new_text = resave(new_text, kicad_cli, tmp)
+        if pro_text is not None:
+            violations = drc_violations(new_text, pro_text, kicad_cli, tmp)
+            pro_text, n, problems = repoint_exclusions(pro_text, uuid_map, violations)
+    old_version, kicad_version = _version_line(lf_text), _version_line(unchanged)
+    if unchanged.replace(kicad_version, old_version, 1) == lf_text:
+        new_text = new_text.replace(kicad_version, old_version, 1)
+    elif old_version != kicad_version:
+        print(f'note: the board is now in the file format of this KiCad, {kicad_version}')
+    if '\r\n' in board_text:
+        new_text = new_text.replace('\n', '\r\n')
+
+    if pro_text is not None:
+        with open(pro, 'w', encoding='utf-8', newline='') as f:
+            f.write(pro_text)
+        print(f'Re-pointed {n - len(problems)} of {n} DRC exclusions in {os.path.relpath(pro)}')
+        for p in problems:
+            print('warning: DRC exclusion ' + p)
+    with open(board, 'w', encoding='utf-8', newline='') as f:
+        f.write(new_text)
+    changed = sum(1 for old, new in uuid_map.items() if old != new)
+    print(f'Gave {changed} items in {os.path.relpath(board)} their derived UUIDs')
 
 
 def read_setup(kicad, doc, board_text):
@@ -153,13 +312,12 @@ def _footprints_block(section):
     out = ['    "defaults": ' + _line(section['defaults']) + ',', '    "items": [']
     entries = []
     for fp in section['items']:
-        head = {k: v for k, v in fp.items() if k not in ('fields', 'child_ids')}
-        lines = ['      {' + _line(head)[1:-1] + ',']
-        if 'fields' in fp:
-            lines.append('       "fields": [')
-            lines.append(',\n'.join('         ' + _line(f) for f in fp['fields']))
-            lines.append('       ],')
-        lines.append('       "child_ids": ' + _line(fp.get('child_ids', [])) + '}')
+        head = {k: v for k, v in fp.items() if k != 'fields'}
+        if not fp.get('fields'):
+            entries.append('      ' + _line(head))
+            continue
+        lines = ['      {' + _line(head)[1:-1] + ',', '       "fields": [',
+                 ',\n'.join('         ' + _line(f) for f in fp['fields']), '       ]}']
         entries.append('\n'.join(lines))
     out.append(',\n'.join(entries))
     out.append('    ]')
@@ -208,9 +366,14 @@ def main():
     ap.add_argument('--kicad-cli', help='kicad-cli from KiCad 11 (default: $KICAD_CLI or PATH)')
     ap.add_argument('--no-zone-fills', action='store_true',
                     help='leave zone fills out; the generator then fills the zones again')
+    ap.add_argument('--derive-uuids', action='store_true',
+                    help="also give the board's items the UUIDs the generator derives, and "
+                         "point the project's DRC exclusions at them; nothing else in the "
+                         "board file changes")
     args = ap.parse_args()
 
     board = os.path.abspath(args.board)
+    kicad_cli = api.find_kicad_cli(args.kicad_cli)
     with open(board, encoding='utf-8', newline='') as f:
         board_text = f.read()
 
@@ -221,7 +384,7 @@ def main():
         pro = os.path.splitext(board)[0] + '.kicad_pro'
         if os.path.exists(pro):
             shutil.copy(pro, tmp)
-        kicad = api.start(api.find_kicad_cli(args.kicad_cli), copy)
+        kicad = api.start(kicad_cli, copy)
         try:
             doc = kicad.get_board()._doc
             layout = {
@@ -232,21 +395,40 @@ def main():
             }
             fps = api.get_items(kicad, doc, KOT.KOT_PCB_FOOTPRINT, BT.FootprintInstance)
             fps.sort(key=lambda f: api.ref_sort_key(f.reference_field.text.text.text))
-            layout['footprints'] = with_defaults([footprint_entry(f) for f in fps])
+            uuid_map = {}
+            layout['footprints'] = with_defaults([footprint_entry(f, uuid_map) for f in fps])
             counts = {'footprints': len(fps)}
+            board_items = {}
             for section, kind, cls in api.ITEM_KINDS:
                 items = api.get_items(kicad, doc, kind, cls)
-                if items:
-                    layout[section] = with_defaults(
-                        [item_entry(i, not args.no_zone_fills) for i in items])
-                    counts[section] = len(items)
+                if not items:
+                    continue
+                if section == 'groups':
+                    raise SystemExit('the board has groups, which refer to items by UUID; '
+                                     'this extractor does not handle them yet')
+                # In an order that doesn't depend on the UUIDs, which KiCad's does
+                entries = [item_entry(i, not args.no_zone_fills) for i in items]
+                order = sorted(range(len(items)), key=lambda k: item_order(entries[k]))
+                board_items[section] = [items[k] for k in order]
+                layout[section] = with_defaults([entries[k] for k in order])
+                counts[section] = len(items)
         finally:
             api.stop(kicad)
+
+    # The generator's UUIDs for the board's items, worked out from the layout file
+    # just as the generator does it
+    for section, _, cls in api.ITEM_KINDS:
+        if section in board_items:
+            derived = api.layout_item_messages(layout, section, cls)
+            for old, new in zip(board_items[section], derived):
+                uuid_map[old.id.value] = new.id.value
 
     with open(args.output, 'w', encoding='utf-8', newline='\n') as f:
         f.write(dumps_layout(layout))
     print(f'Wrote {os.path.relpath(args.output)}: '
           + ', '.join(f'{n} {k}' for k, n in counts.items()))
+    if args.derive_uuids:
+        derive_uuids(board, board_text, uuid_map, kicad_cli)
 
 
 if __name__ == '__main__':

@@ -8,12 +8,14 @@ Steps:
     plot settings, and save it.
  3. Write the settings the API can't set (stackup, layer user names, Gerber and SVG plot
     options) into the saved file, and open it again.
- 4. Place every footprint from its library at its position, then give it the UUIDs,
-    lock state, attributes and field formatting from the layout file.
+ 4. Place every footprint from its library at its position, then give it its lock
+    state, attributes and field formatting from the layout file, and derived UUIDs
+    (derived_uuids.py).
  5. Update the board from the schematic, matching footprints by reference: this links
     them to their symbols and sets field values and pad nets.
- 6. Create the other items (drawings, texts, tracks, arcs, vias, zones), fill the zones
-    that the layout has no fill for (all zones with --refill-zones), and save.
+ 6. Create the other items (drawings, texts, tracks, arcs, vias, zones) with derived
+    UUIDs, fill the zones that the layout has no fill for (all zones with
+    --refill-zones), and save.
 
 Usage:
     python3 generator/generate_board.py [--layout board_layout.json] [--out DIR]
@@ -31,6 +33,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import board_api as api  # noqa: E402
+from derived_uuids import child_uuids, field_uuid, footprint_uuid  # noqa: E402
 from layout_json import from_json, layer_enum_name, merge  # noqa: E402
 from kipy.annotation import ForwardAnnotationSettings  # noqa: E402
 from kipy.geometry import Angle, Vector2  # noqa: E402
@@ -40,7 +43,6 @@ from kipy.proto.common.commands import annotation_commands_pb2 as AC  # noqa: E4
 from kipy.proto.common.commands import editor_commands_pb2 as EC  # noqa: E402
 from kipy.proto.common.types import DocumentType  # noqa: E402
 from kipy.proto.common.types import base_types_pb2 as BaseT  # noqa: E402
-from kipy.proto.common.types.base_types_pb2 import KIID  # noqa: E402
 from kipy.util import pack_any  # noqa: E402
 from google.protobuf.empty_pb2 import Empty  # noqa: E402
 
@@ -91,32 +93,36 @@ def set_message_field(msg, key, value):
     from_json({key: value}, msg)
 
 
-def set_field(target, data, fp_position):
-    """Replace footprint field `target` (a Field) with `data`, keeping its FieldId."""
+def set_field(target, data, fp, ref):
+    """Replace footprint field `target` (a Field) with `data`, keeping its FieldId.
+    Its UUID is the layout's, or else derived from the footprint reference and name."""
     field_id = BT.FieldId()
     field_id.CopyFrom(target.id)
     target.Clear()
     from_json(data, target)
     target.id.CopyFrom(field_id)
+    if not target.text.id.value:
+        target.text.id.value = field_uuid(ref, target.name)
     pos = target.text.text.position
-    pos.x_nm += fp_position.x_nm
-    pos.y_nm += fp_position.y_nm
+    pos.x_nm += fp.position.x_nm
+    pos.y_nm += fp.position.y_nm
 
 
-def build_footprint(placed, entry, warnings):
+def build_footprint(placed, entry):
     """The placed library footprint `placed` (FootprintInstance) made into `entry`."""
+    ref = entry['ref']
     fp = BT.FootprintInstance()
     fp.CopyFrom(placed)
-    fp.id.value = entry['id']
+    fp.id.value = entry.get('id') or footprint_uuid(ref)
     for key, value in entry.items():
-        if key in ('ref', 'lib', 'fields', 'child_ids', 'id'):
+        if key in ('ref', 'lib', 'fields', 'id'):
             continue
         set_message_field(fp, key, value)
 
     fields = {f['name']: f for f in entry.get('fields', [])}
     for name, attr in STANDARD_FIELDS.items():
         if name in fields:
-            set_field(getattr(fp, attr), fields[name], fp.position)
+            set_field(getattr(fp, attr), fields[name], fp, ref)
     items = list(fp.definition.items)
     del fp.definition.items[:]
     seen = set()
@@ -126,7 +132,7 @@ def build_footprint(placed, entry, warnings):
             item.Unpack(field)
             if field.name not in fields:
                 continue  # in the library but not on the board
-            set_field(field, fields[field.name], fp.position)
+            set_field(field, fields[field.name], fp, ref)
             seen.add(field.name)
             item = pack_any(field)
         fp.definition.items.append(item)
@@ -134,19 +140,14 @@ def build_footprint(placed, entry, warnings):
         if name in STANDARD_FIELDS or name in seen:
             continue
         field = BT.Field()
-        set_field(field, data, fp.position)
+        set_field(field, data, fp, ref)
         fp.definition.items.append(pack_any(field))
 
-    child_ids = entry.get('child_ids', [])
-    children = [i for i, item in enumerate(fp.definition.items) if api.has_uuid(item)]
-    if len(children) != len(child_ids):
-        warnings.append(f"{entry['ref']}: {entry['lib']} has {len(children)} pads and "
-                        f"drawings, the layout {len(child_ids)}; their UUIDs are not restored")
-    else:
-        for index, uuid in zip(children, child_ids):
-            child = api.unpack(fp.definition.items[index])
-            child.id.value = uuid
-            fp.definition.items[index].Pack(child)
+    indexes = [i for i, item in enumerate(fp.definition.items) if api.has_uuid(item)]
+    children = [api.unpack(fp.definition.items[i]) for i in indexes]
+    for index, child, uuid in zip(indexes, children, child_uuids(ref, children)):
+        child.id.value = uuid
+        fp.definition.items[index].Pack(child)
     return fp
 
 
@@ -175,15 +176,15 @@ def place_from_library(kicad, board, entry):
     raise RuntimeError(f"{entry['ref']}: can't place {entry['lib']} at {want} degrees")
 
 
-def place_footprints(kicad, board, section, warnings):
+def place_footprints(kicad, board, section):
     defaults = section.get('defaults', {})
     entries = [merge(defaults, e) for e in section['items']]
     placed = [place_from_library(kicad, board, e) for e in entries]
-    final = [build_footprint(p, e, warnings) for p, e in zip(placed, entries)]
+    final = [build_footprint(p, e) for p, e in zip(placed, entries)]
     doc = board._doc
     # Placing gives each footprint a new UUID, which can't be changed afterwards: take
-    # them out again and create them with the layout's UUIDs. Creating gives the pads,
-    # drawings and fields new UUIDs too; updating them puts the layout's back.
+    # them out again and create them with the derived UUIDs. Creating gives the pads,
+    # drawings and fields new UUIDs too; updating them puts the derived ones back.
     api.remove_items(kicad, doc, [p.id for p in placed])
     api.create_items(kicad, doc, final, 'footprints')
     api.update_items(kicad, doc, final, 'footprints')
@@ -204,15 +205,18 @@ def update_from_schematic(kicad):
 
 
 def create_board_items(kicad, doc, layout):
-    counts = {}
+    """Create every non-footprint item. Returns the zones as created."""
+    counts, zones = {}, []
     for section, _, cls in api.ITEM_KINDS:
-        if section not in layout:
+        messages = api.layout_item_messages(layout, section, cls)
+        if not messages:
             continue
-        data = layout[section]
-        messages = [from_json(merge(data.get('defaults'), item), cls()) for item in data['items']]
         api.create_items(kicad, doc, messages, section)
         counts[section] = len(messages)
-    return counts
+        if section == 'zones':
+            zones = messages
+    print('Created ' + ', '.join(f'{v} {k}' for k, v in counts.items()))
+    return zones
 
 
 def generate(layout, out_dir, kicad_cli, refill=False):
@@ -220,7 +224,6 @@ def generate(layout, out_dir, kicad_cli, refill=False):
     board_path = os.path.join(out_dir, api.NAME + '.kicad_pcb')
     if os.path.exists(board_path):
         os.remove(board_path)
-    warnings = []
     kicad = api.start(kicad_cli, os.path.join(out_dir, api.NAME + '.kicad_sch'))
     try:
         print(f'KiCad {kicad.get_version().full_version}')
@@ -239,19 +242,15 @@ def generate(layout, out_dir, kicad_cli, refill=False):
 
         api.load_footprint_libraries(
             kicad, {e['lib'].split(':')[0] for e in layout['footprints']['items']})
-        n = place_footprints(kicad, board, layout['footprints'], warnings)
+        n = place_footprints(kicad, board, layout['footprints'])
         print(f'Placed {n} footprints')
         result = update_from_schematic(kicad)
         print(f'Updated from schematic: {result.warning_count} warnings')
-        counts = create_board_items(kicad, board._doc, layout)
-        print('Created ' + ', '.join(f'{v} {k}' for k, v in counts.items()))
-        zones = layout.get('zones', {'items': []})
-        unfilled = [z['id'] for z in zones['items']
-                    if 'filled_polygons' not in merge(zones.get('defaults'), z)]
-        if zones['items'] and (refill or unfilled):
-            ids = None if refill else [KIID(value=u) for u in unfilled]
-            board.refill_zones(ids)
-            print(f'Filled {len(ids) if ids else len(zones["items"])} zones')
+        zones = create_board_items(kicad, board._doc, layout)
+        to_fill = [z.id for z in zones if refill or not z.filled_polygons]
+        if to_fill:
+            board.refill_zones(None if len(to_fill) == len(zones) else to_fill)
+            print(f'Filled {len(to_fill)} zones')
         board.save()
     finally:
         api.stop(kicad)
@@ -263,8 +262,6 @@ def generate(layout, out_dir, kicad_cli, refill=False):
     for name in os.listdir(out_dir):
         if name.endswith('.lck'):
             os.remove(os.path.join(out_dir, name))
-    for w in warnings:
-        print('warning: ' + w)
     return board_path
 
 
