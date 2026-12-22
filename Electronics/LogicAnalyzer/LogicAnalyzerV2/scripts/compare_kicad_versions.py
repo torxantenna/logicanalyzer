@@ -292,10 +292,17 @@ def area_diff(clis, a, b):
 def parse_drill(path):
     """Multiset of (tool diameter mm, plating, hit or slot in nm) from a decimal Excellon file."""
     tools, cur, attr, scale, hits = {}, None, '', 1e6, collections.Counter()
+    plating = ''  # from the file's TF.FileFunction, e.g. "Plated,PTH"
     for line in open(path, encoding='utf-8', errors='replace'):
         line = line.strip()
-        if line.startswith('; #@! TA.AperFunction'):
-            attr = line.split(',', 1)[1]
+        if line.startswith('; #@! TF.FileFunction'):
+            f = line.split(',')[1:]
+            plating = ','.join([f[0], f[-1]]) if f and f[0] in ('Plated', 'NonPlated') else ''
+        elif line.startswith('; #@! TA.AperFunction'):
+            # Up to 11.0.0-rc1, KiCad repeats the plating on each tool ("Plated,PTH,ViaDrill");
+            # later builds write only the function ("ViaDrill") and leave plating to the file.
+            f = line.split(',')[1:]
+            attr = ','.join(f) if f and f[0] in ('Plated', 'NonPlated') else ','.join([plating] + f)
         elif line == 'INCH' or line.startswith('INCH,'):
             scale = 25.4e6
         elif m := re.fullmatch(r'T(\d+)C([\d.]+)', line):

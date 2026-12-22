@@ -81,10 +81,11 @@ versions of `kicad-cli`, and compares the results:
 
 Each project is this folder, another folder, or `git:<revision>`. To compare the
 last KiCad 8 version of the project (commit 1b52ed2, "read pad nets in the
-KiCad 9+ board format") with the current files in KiCad 11:
+KiCad 9+ board format") with its move to KiCad 11 (commit 1c704fc, before the
+board generator and the tuning patterns changed the board):
 
 ```
-python3 scripts/compare_kicad_versions.py --ref git:1b52ed2 \
+python3 scripts/compare_kicad_versions.py --ref git:1b52ed2 --new git:1c704fc \
     --ref-cli /path/to/kicad8/kicad-cli --new-cli /path/to/kicad11/kicad-cli
 ```
 
