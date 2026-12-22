@@ -21,6 +21,7 @@ KiCad 8 can't read it. For KiCad 9 or 10, export a copy with
 | `custom/` | Logo artwork and footprints (`Logo.pretty`), footprint scaling script, board STEP export |
 | `output/` | Fabrication files as last sent out: Gerbers, drill files, BOM and placement (CPL) |
 | `scripts/` | `check_channel_skew.py` and `compare_kicad_versions.py` (see below) |
+| `generator/` | Builds the board through the KiCad 11 API (see [Generating the board](#generating-the-board)) |
 
 The mounting holes come from KiCad's standard `MountingHole` library. Everything
 else is bundled with the project.
@@ -52,6 +53,21 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
   For scale, at 400 MS/s a sample is 2.5 ns. The TXU0104 datasheet (SCES937B)
   allows up to 3 ns output skew between channels of one chip for 5 V → 3.3 V, and
   0.5–10 ns propagation delay, with no limit on the difference between chips.
+
+## Generating the board
+
+`generator/generate_board.py` builds the board through the KiCad 11 API from the
+schematic, the footprint libraries and `generator/board_layout.json`, which holds the
+board setup, placement, tracks, vias, zones and drawings. The meanders on the data lines
+are KiCad tuning patterns that KiCad draws to each net's target length; after changing
+one, run `generator/tune_patterns.py`. `generator/extract_layout.py`
+writes that file from a board. The committed `LogicAnalyzerV2.kicad_pcb` is the
+generator's output, and `generator/generate_board.py --check` confirms it still is.
+Item UUIDs are derived from the items. After editing the board in KiCad, run
+`generator/extract_layout.py --derive-uuids`, which gives new items their derived UUIDs,
+updates the layout file and keeps the DRC exclusions pointing at the right items. See
+[generator/README.md](generator/README.md) for setup, how to change the board, how the
+generated board differs from the hand-made one, and what the API can't do yet.
 
 ## Checking a KiCad upgrade
 
@@ -100,7 +116,9 @@ The board was first described in JITX (Stanza code), then placed and routed by
 hand in JITX's board editor, and exported to KiCad. KiCad was only used for
 finishing touches: mounting holes, logo, and small track fixes. In December 2026 the JITX sources were removed and
 the KiCad project became the only source of truth. The old JITX code is still
-in the git history, before the commit that removed it.
+in the git history, before the commit that removed it. The meanders on the data
+lines were drawn in JITX too; they were later replaced with KiCad tuning patterns
+of the same lengths.
 
 The project was moved from KiCad 8 to KiCad 11 format with KiCad 11.0.0-rc1.
 Fabrication outputs are unchanged: every layer has the same shapes, apart from
