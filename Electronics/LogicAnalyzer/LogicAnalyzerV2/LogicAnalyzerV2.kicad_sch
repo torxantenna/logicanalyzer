@@ -115,7 +115,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 0 2.54 270)
 					(length 0)
 					(name "1"
@@ -133,7 +133,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 0 -2.54 90)
 					(length 0)
 					(name "2"
@@ -237,7 +237,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -5.08 2.54 0)
 					(length 2.54)
 					(name "1"
@@ -255,7 +255,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
 					(name "2"
@@ -273,7 +273,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -5.08 -2.54 0)
 					(length 2.54)
 					(name "3"
@@ -377,7 +377,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 19.05 0)
 					(length 2.54)
 					(name "1"
@@ -395,7 +395,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 19.05 180)
 					(length 2.54)
 					(name "2"
@@ -413,7 +413,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 16.51 0)
 					(length 2.54)
 					(name "3"
@@ -431,7 +431,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 16.51 180)
 					(length 2.54)
 					(name "4"
@@ -449,7 +449,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 13.97 0)
 					(length 2.54)
 					(name "5"
@@ -467,7 +467,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 13.97 180)
 					(length 2.54)
 					(name "6"
@@ -485,7 +485,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 11.43 0)
 					(length 2.54)
 					(name "7"
@@ -503,7 +503,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 11.43 180)
 					(length 2.54)
 					(name "8"
@@ -521,7 +521,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 8.89 0)
 					(length 2.54)
 					(name "9"
@@ -539,7 +539,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 8.89 180)
 					(length 2.54)
 					(name "10"
@@ -557,7 +557,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 6.35 0)
 					(length 2.54)
 					(name "11"
@@ -575,7 +575,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 6.35 180)
 					(length 2.54)
 					(name "12"
@@ -593,7 +593,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 3.81 0)
 					(length 2.54)
 					(name "13"
@@ -611,7 +611,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 3.81 180)
 					(length 2.54)
 					(name "14"
@@ -629,7 +629,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 1.27 0)
 					(length 2.54)
 					(name "15"
@@ -647,7 +647,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 1.27 180)
 					(length 2.54)
 					(name "16"
@@ -665,7 +665,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -1.27 0)
 					(length 2.54)
 					(name "17"
@@ -683,7 +683,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -1.27 180)
 					(length 2.54)
 					(name "18"
@@ -701,7 +701,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -3.81 0)
 					(length 2.54)
 					(name "19"
@@ -719,7 +719,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -3.81 180)
 					(length 2.54)
 					(name "20"
@@ -737,7 +737,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -6.35 0)
 					(length 2.54)
 					(name "21"
@@ -755,7 +755,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -6.35 180)
 					(length 2.54)
 					(name "22"
@@ -773,7 +773,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -8.89 0)
 					(length 2.54)
 					(name "23"
@@ -791,7 +791,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -8.89 180)
 					(length 2.54)
 					(name "24"
@@ -809,7 +809,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -11.43 0)
 					(length 2.54)
 					(name "25"
@@ -827,7 +827,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -11.43 180)
 					(length 2.54)
 					(name "26"
@@ -845,7 +845,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -13.97 0)
 					(length 2.54)
 					(name "27"
@@ -863,7 +863,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -13.97 180)
 					(length 2.54)
 					(name "28"
@@ -881,7 +881,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -16.51 0)
 					(length 2.54)
 					(name "29"
@@ -899,7 +899,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -16.51 180)
 					(length 2.54)
 					(name "30"
@@ -917,7 +917,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 -19.05 0)
 					(length 2.54)
 					(name "31"
@@ -935,7 +935,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 7.62 -19.05 180)
 					(length 2.54)
 					(name "32"
@@ -1041,7 +1041,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -5.08 0 0)
 					(length 3.81)
 					(name "C"
@@ -1059,7 +1059,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 5.08 0 180)
 					(length 3.81)
 					(name "A"
@@ -1079,6 +1079,122 @@
 				)
 			)
 			(symbol "LL4148_1_1")
+			(embedded_fonts no)
+		)
+		(symbol "LogicAnalyzerV2:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_1_1")
 			(embedded_fonts no)
 		)
 		(symbol "LogicAnalyzerV2:R"
@@ -1239,7 +1355,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 0 2.54 270)
 					(length 0)
 					(name "1"
@@ -1257,7 +1373,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 0 -2.54 90)
 					(length 0)
 					(name "2"
@@ -1361,7 +1477,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 25.4 0)
 					(length 2.54)
 					(name "GP0"
@@ -1379,7 +1495,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 22.86 0)
 					(length 2.54)
 					(name "GP1"
@@ -1397,7 +1513,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -15.24 20.32 0)
 					(length 2.54)
 					(name "GND0"
@@ -1415,7 +1531,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 17.78 0)
 					(length 2.54)
 					(name "GP2"
@@ -1433,7 +1549,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 15.24 0)
 					(length 2.54)
 					(name "GP3"
@@ -1451,7 +1567,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 12.7 0)
 					(length 2.54)
 					(name "GP4"
@@ -1469,7 +1585,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 10.16 0)
 					(length 2.54)
 					(name "GP5"
@@ -1487,7 +1603,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -15.24 7.62 0)
 					(length 2.54)
 					(name "GND1"
@@ -1505,7 +1621,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 5.08 0)
 					(length 2.54)
 					(name "GP6"
@@ -1523,7 +1639,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 2.54 0)
 					(length 2.54)
 					(name "GP7"
@@ -1541,7 +1657,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 0 0)
 					(length 2.54)
 					(name "GP8"
@@ -1559,7 +1675,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 -2.54 0)
 					(length 2.54)
 					(name "GP9"
@@ -1577,7 +1693,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -15.24 -5.08 0)
 					(length 2.54)
 					(name "GND2"
@@ -1595,7 +1711,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 -7.62 0)
 					(length 2.54)
 					(name "GP10"
@@ -1613,7 +1729,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 -10.16 0)
 					(length 2.54)
 					(name "GP11"
@@ -1631,7 +1747,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 -12.7 0)
 					(length 2.54)
 					(name "GP12"
@@ -1649,7 +1765,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 -15.24 0)
 					(length 2.54)
 					(name "GP13"
@@ -1667,7 +1783,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -15.24 -17.78 0)
 					(length 2.54)
 					(name "GND3"
@@ -1685,7 +1801,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 -20.32 0)
 					(length 2.54)
 					(name "GP14"
@@ -1703,7 +1819,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -15.24 -22.86 0)
 					(length 2.54)
 					(name "GP15"
@@ -1721,7 +1837,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 -22.86 180)
 					(length 2.54)
 					(name "GP16"
@@ -1739,7 +1855,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 -20.32 180)
 					(length 2.54)
 					(name "GP17"
@@ -1757,7 +1873,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 15.24 -17.78 180)
 					(length 2.54)
 					(name "GND4"
@@ -1775,7 +1891,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 -15.24 180)
 					(length 2.54)
 					(name "GP18"
@@ -1793,7 +1909,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 -12.7 180)
 					(length 2.54)
 					(name "GP19"
@@ -1811,7 +1927,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 -10.16 180)
 					(length 2.54)
 					(name "GP20"
@@ -1829,7 +1945,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 -7.62 180)
 					(length 2.54)
 					(name "GP21"
@@ -1847,7 +1963,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 15.24 -5.08 180)
 					(length 2.54)
 					(name "GND5"
@@ -1865,7 +1981,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 -2.54 180)
 					(length 2.54)
 					(name "GP22"
@@ -1883,7 +1999,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at 15.24 0 180)
 					(length 2.54)
 					(name "RUN"
@@ -1901,7 +2017,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 2.54 180)
 					(length 2.54)
 					(name "GP26"
@@ -1919,7 +2035,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 5.08 180)
 					(length 2.54)
 					(name "GP27"
@@ -1937,7 +2053,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 15.24 7.62 180)
 					(length 2.54)
 					(name "GND6"
@@ -1955,7 +2071,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 15.24 10.16 180)
 					(length 2.54)
 					(name "GP28"
@@ -1973,7 +2089,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 15.24 12.7 180)
 					(length 2.54)
 					(name "ADC_VREF"
@@ -1991,7 +2107,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_out line
 					(at 15.24 15.24 180)
 					(length 2.54)
 					(name "P_3V3_OUT"
@@ -2009,7 +2125,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at 15.24 17.78 180)
 					(length 2.54)
 					(name "P_3V3_EN"
@@ -2027,7 +2143,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 15.24 20.32 180)
 					(length 2.54)
 					(name "GND7"
@@ -2045,7 +2161,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 15.24 22.86 180)
 					(length 2.54)
 					(name "VSYS"
@@ -2063,7 +2179,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_out line
 					(at 15.24 25.4 180)
 					(length 2.54)
 					(name "VBUS"
@@ -2081,7 +2197,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -2.54 -27.94 90)
 					(length 2.54)
 					(name "SWCLK"
@@ -2099,7 +2215,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 0 -27.94 90)
 					(length 2.54)
 					(name "GND8"
@@ -2117,7 +2233,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 2.54 -27.94 90)
 					(length 2.54)
 					(name "SWDIO"
@@ -2710,7 +2826,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -5.08 -5.08 90)
 					(length 2.54)
 					(name "1"
@@ -2728,7 +2844,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 0 -5.08 90)
 					(length 2.54)
 					(name "2"
@@ -2746,7 +2862,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 2.54 -5.08 90)
 					(length 2.54)
 					(name "3"
@@ -2764,7 +2880,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 5.08 -5.08 90)
 					(length 2.54)
 					(name "4"
@@ -2782,7 +2898,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 5.08 7.62 270)
 					(length 2.54)
 					(name "5"
@@ -2800,7 +2916,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -5.08 7.62 270)
 					(length 2.54)
 					(name "6"
@@ -2904,7 +3020,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -11.43 7.62 0)
 					(length 2.54)
 					(name "VCCA"
@@ -2922,7 +3038,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -11.43 5.08 0)
 					(length 2.54)
 					(name "A1"
@@ -2940,7 +3056,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -11.43 2.54 0)
 					(length 2.54)
 					(name "A2"
@@ -2958,7 +3074,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -11.43 0 0)
 					(length 2.54)
 					(name "A3"
@@ -2976,7 +3092,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -11.43 -2.54 0)
 					(length 2.54)
 					(name "A4"
@@ -2994,7 +3110,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin no_connect line
 					(at -11.43 -5.08 0)
 					(length 2.54)
 					(name "NC0"
@@ -3012,7 +3128,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -11.43 -7.62 0)
 					(length 2.54)
 					(name "GND"
@@ -3030,7 +3146,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at 11.43 -7.62 180)
 					(length 2.54)
 					(name "OE"
@@ -3048,7 +3164,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin no_connect line
 					(at 11.43 -5.08 180)
 					(length 2.54)
 					(name "NC1"
@@ -3066,7 +3182,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 11.43 -2.54 180)
 					(length 2.54)
 					(name "B4Y"
@@ -3084,7 +3200,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 11.43 0 180)
 					(length 2.54)
 					(name "B3Y"
@@ -3102,7 +3218,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 11.43 2.54 180)
 					(length 2.54)
 					(name "B2Y"
@@ -3120,7 +3236,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 11.43 5.08 180)
 					(length 2.54)
 					(name "B1Y"
@@ -3138,7 +3254,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 11.43 7.62 180)
 					(length 2.54)
 					(name "VCCB"
@@ -3250,6 +3366,54 @@
 		(color 0 0 0 0)
 		(uuid "fb0dd6c2-06e5-8eec-6601-e86889114df2")
 	)
+	(no_connect
+		(at 222.25 104.14)
+		(uuid "16dd1af3-2f34-4fcf-95b4-4f41ca346e0c")
+	)
+	(no_connect
+		(at 171.45 66.04)
+		(uuid "236128da-aeb8-4a01-b30e-8247a9523d88")
+	)
+	(no_connect
+		(at 171.45 43.18)
+		(uuid "28d0d1ff-be0e-4d24-bd03-2b717dd052c6")
+	)
+	(no_connect
+		(at 158.75 88.9)
+		(uuid "2f7a0673-7c9b-49bd-b75a-733ae5f20fc0")
+	)
+	(no_connect
+		(at 156.21 88.9)
+		(uuid "542494b1-f10d-4917-8f0d-6a174a0bef7a")
+	)
+	(no_connect
+		(at 171.45 48.26)
+		(uuid "5da63e4a-70d5-4d56-a888-cbe7c985620f")
+	)
+	(no_connect
+		(at 182.88 99.06)
+		(uuid "61082a1a-620e-45a2-aac3-7d4783430090")
+	)
+	(no_connect
+		(at 171.45 38.1)
+		(uuid "796824c9-653d-416b-b6c2-a2db55e40e44")
+	)
+	(no_connect
+		(at 222.25 93.98)
+		(uuid "79866129-458f-4ced-8cc5-0fa3dc2f387e")
+	)
+	(no_connect
+		(at 171.45 60.96)
+		(uuid "7ca0d1b9-260c-4217-b255-cf33112ca33c")
+	)
+	(no_connect
+		(at 153.67 88.9)
+		(uuid "95b217bc-ceda-4262-9f7d-71958523f14c")
+	)
+	(no_connect
+		(at 161.29 100.33)
+		(uuid "f1673034-7a0f-4cb6-8cfb-53d1d6fedbcc")
+	)
 	(wire
 		(pts
 			(xy 35.56 55.88) (xy 36.83 55.88)
@@ -3309,6 +3473,16 @@
 			(type default)
 		)
 		(uuid "0aff7fc6-1edc-cd83-b31c-0c91081c0e66")
+	)
+	(wire
+		(pts
+			(xy 172.72 124.46) (xy 177.8 124.46)
+		)
+		(stroke
+			(width 0.127)
+			(type default)
+		)
+		(uuid "0b3f2a38-4b31-445b-a321-a908160d466d")
 	)
 	(wire
 		(pts
@@ -3909,6 +4083,16 @@
 			(type default)
 		)
 		(uuid "53811e8e-94da-3f94-4f74-68543406f5d1")
+	)
+	(wire
+		(pts
+			(xy 172.72 116.84) (xy 177.8 116.84)
+		)
+		(stroke
+			(width 0.127)
+			(type default)
+		)
+		(uuid "5409c8bb-f5fb-4d8e-a301-40ff0f013eb4")
 	)
 	(wire
 		(pts
@@ -6270,6 +6454,16 @@
 		)
 		(uuid "af0a4768-ee91-fca0-db1d-c7fb126a9c42")
 	)
+	(label "VREF"
+		(at 177.8 116.84 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "b057cf2b-54ef-4404-bfb9-8e37a3753dcc")
+	)
 	(label "GND"
 		(at 85.09 46.99 180)
 		(effects
@@ -6639,6 +6833,16 @@
 			(justify right bottom)
 		)
 		(uuid "eadb4f32-4c46-8e75-b07b-54da6216851a")
+	)
+	(label "GND"
+		(at 177.8 124.46 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb09f64c-4ef9-457f-8944-8301c6145680")
 	)
 	(label "DOUT9"
 		(at 138.43 68.58 180)
@@ -8066,6 +8270,83 @@
 			(project "LogicAnalyzerV2"
 				(path "/219df102-d28d-b743-245e-efc9439ef913"
 					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "LogicAnalyzerV2:PWR_FLAG")
+		(at 172.72 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "63e332db-7c16-4c7a-b108-91974a0ac745")
+		(property "Reference" "#FLG02"
+			(at 172.72 114.935 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 172.72 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 172.72 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f2c4a3c6-9893-4fe1-83c5-89a27e537136")
+		)
+		(instances
+			(project "LogicAnalyzerV2"
+				(path "/219df102-d28d-b743-245e-efc9439ef913"
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -9648,6 +9929,83 @@
 			(project "LogicAnalyzerV2"
 				(path "/219df102-d28d-b743-245e-efc9439ef913"
 					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "LogicAnalyzerV2:PWR_FLAG")
+		(at 172.72 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ba200aaa-a394-4da2-a8fb-aa79924b6ba3")
+		(property "Reference" "#FLG01"
+			(at 172.72 122.555 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 172.72 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 172.72 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "99717cf2-dd89-4f2e-aab5-78c455699991")
+		)
+		(instances
+			(project "LogicAnalyzerV2"
+				(path "/219df102-d28d-b743-245e-efc9439ef913"
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)

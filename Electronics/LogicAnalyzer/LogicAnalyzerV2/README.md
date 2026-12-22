@@ -53,6 +53,13 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
   For scale, at 400 MS/s a sample is 2.5 ns. The TXU0104 datasheet (SCES937B)
   allows up to 3 ns output skew between channels of one chip for 5 V → 3.3 V, and
   0.5–10 ns propagation delay, with no limit on the difference between chips.
+- **ERC:** the symbol pins have electrical types; JITX exported every pin as
+  Unspecified, which ERC can't check. Unused pins have no-connect flags, and
+  `PWR_FLAG`s (in the project library) mark GND and VREF as powered: ERC can't see
+  a source for them, since VREF comes through S1. ERC reports no problems. The
+  Pico's VBUS is a power output, because the board takes 5 V from the Pico's USB.
+  The Pico's GND5 and GND8 pins are marked no-connect: they aren't routed on the
+  board, and the module connects them to its other ground pins.
 
 ## Generating the board
 
