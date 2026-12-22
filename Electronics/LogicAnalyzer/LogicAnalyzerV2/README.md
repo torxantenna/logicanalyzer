@@ -53,6 +53,10 @@ Economic PCBA, top side only:
   0.13 mm tracks with 0.15 mm clearance. JITX specified 0.1 mm, but the 0.15 mm
   board minimum always overrode it. Everything else is `Default`: 0.13 mm tracks,
   0.15 mm clearance, 0.6/0.3 mm vias.
+- **Ground pours:** at least 0.15 mm wide everywhere, so no ground depends on slivers the
+  fab may not be able to make. KiCad removes pour that isn't connected to anything, so the
+  larger pockets between data lines each have a via that joins them to the ground on the
+  other side. Pockets with no room for a via stay empty.
 - **Channel timing:** run `scripts/check_channel_skew.py` (needs `kicad-cli`
   from KiCad 11). For each of the 24 channels it adds the DIN track (J2 → shifter)
   and the DOUT track (shifter → Pico), using lengths measured by KiCad, and checks
