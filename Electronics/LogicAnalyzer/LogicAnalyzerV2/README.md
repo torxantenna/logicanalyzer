@@ -19,7 +19,7 @@ KiCad 8 can't read it. For KiCad 9 or 10, export a copy with
 | `LogicAnalyzerV2.pretty/` | Project footprint library (`LogicAnalyzerV2:`) |
 | `3d-models/` | STEP models referenced by the footprints |
 | `custom/` | Logo artwork and footprints (`Logo.pretty`), footprint scaling script, board STEP export |
-| `output/` | Fabrication files as last sent out: Gerbers, drill files, BOM and placement (CPL) |
+| `output/` | Fabrication files for the current board: Gerbers, drill files, BOM and placement (CPL). See [Ordering from JLCPCB](#ordering-from-jlcpcb) |
 | `scripts/` | `check_channel_skew.py` and `compare_kicad_versions.py` (see below) |
 | `generator/` | Builds the board through the KiCad 11 API (see [Generating the board](#generating-the-board)) |
 
@@ -33,6 +33,19 @@ reads the layer order correctly.
 S1 is a SHOU HAN SK13D07VG5 slide switch (LCSC C393948), which is the part on
 the built boards. Its footprint and 3D model still carry the name of the
 originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
+
+## Ordering from JLCPCB
+
+`output/BOM_JLCPCB.csv` and `output/CPL.csv` are set up for JLCPCB's cheapest assembly,
+Economic PCBA, top side only:
+
+- C1–C12 (C1525), D1 (C81598) and R1 (C25741) are Basic parts. R2 (C25924) is a
+  Preferred Extended part, which has no loading fee on Economic PCBA. The level shifters
+  U1–U6 (C2938871) are the only parts with an Extended loading fee.
+- The Pico (U7) and the through-hole parts (J1, J2, J3, S1) are left out of both files and
+  soldered by hand. JLCPCB only assembles the Pico with Standard PCBA.
+- `output/Gerber_Files.zip` leaves out In1 and In2. They have no tracks or zones, only the
+  pads of vias and through-hole parts, so the board can be made with 2 layers.
 
 ## Design rules
 

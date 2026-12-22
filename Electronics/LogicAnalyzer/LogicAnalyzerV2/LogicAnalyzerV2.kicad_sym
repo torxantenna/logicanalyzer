@@ -954,7 +954,7 @@
 		(symbol "Conn_02x16_1_1")
 		(embedded_fonts no)
 	)
-	(symbol "LL4148"
+	(symbol "1N4148W"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -970,7 +970,7 @@
 				)
 			)
 		)
-		(property "Value" "LL4148"
+		(property "Value" "1N4148W"
 			(at 0 2.524 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1013,7 +1013,7 @@
 				)
 			)
 		)
-		(symbol "LL4148_1_0"
+		(symbol "1N4148W_1_0"
 			(polyline
 				(pts
 					(xy -1.27 -1.524) (xy -1.27 1.524)
@@ -1075,7 +1075,7 @@
 				)
 			)
 		)
-		(symbol "LL4148_1_1")
+		(symbol "1N4148W_1_1")
 		(embedded_fonts no)
 	)
 	(symbol "PWR_FLAG"

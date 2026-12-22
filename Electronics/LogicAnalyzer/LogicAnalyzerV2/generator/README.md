@@ -170,8 +170,8 @@ the board:
 An `"id"` written into an item in the layout file is used instead.
 
 UUIDs matter for two things here. DRC exclusions in `LogicAnalyzerV2.kicad_pro` refer to
-items by UUID: there are two, silkscreen overlaps between J1's and D1's reference and
-their footprint outlines. And KiCad saves items in an order that depends on their UUIDs,
+items by UUID: there is one, a silkscreen overlap between J1's reference and its
+footprint outline. And KiCad saves items in an order that depends on their UUIDs,
 so random UUIDs would reorder most of the board file on every run.
 
 KiCad gives items it creates random (version 4) UUIDs. The derived ones are version 5
@@ -190,7 +190,7 @@ KiCad added their derived UUIDs:
    its items, in order, and its position, and both depend on the UUIDs (KiCad lists the
    items in UUID order, and the position depends on that order). So it runs DRC on the
    rewritten board and takes each exclusion's item order and position from the
-   violation with the same items. D1's marker moved by 0.08 mm this way.
+   violation with the same items.
 
 Running it again changes nothing.
 

@@ -744,7 +744,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -756,7 +756,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -780,7 +780,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -792,7 +792,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2162,7 +2162,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2174,7 +2174,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2198,7 +2198,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2210,7 +2210,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2347,7 +2347,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2359,7 +2359,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2383,7 +2383,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2395,7 +2395,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3946,7 +3946,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3958,7 +3958,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3982,7 +3982,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3994,7 +3994,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4131,7 +4131,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0402WGF1003TCE_C25741.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4143,7 +4143,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 100K OHM 1% 1/16W 0402"
+		(property "Description" "Resistor, 100k 1% 1/16W 0402 (UNI-ROYAL 0402WGF1003TCE, LCSC C25741)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4167,7 +4167,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "VISHAY"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4179,7 +4179,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRCW0402100KFKEE"
+		(property "MPN" "0402WGF1003TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5511,7 +5511,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5523,7 +5523,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5547,7 +5547,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5559,7 +5559,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6151,7 +6151,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6163,7 +6163,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6187,7 +6187,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6199,7 +6199,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6336,7 +6336,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6348,7 +6348,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6372,7 +6372,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6384,7 +6384,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6491,7 +6491,7 @@
 			)
 		)
 	)
-	(footprint "LogicAnalyzerV2:LL_34_L3_5_W1_5_RD"
+	(footprint "LogicAnalyzerV2:D_SOD-123"
 		(layer "F.Cu")
 		(uuid "a10821c7-dc41-5d85-85d0-698b16f88e74")
 		(transform
@@ -6499,8 +6499,10 @@
 			(rotate 90)
 			(scale 1 1)
 		)
+		(descr "SOD-123")
+		(tags "SOD-123")
 		(property "Reference" "D1"
-			(at 0 -1.827 0)
+			(at 0 -2.15 0)
 			(layer "F.SilkS")
 			(uuid "bf02a57f-d909-533e-841a-8379a7289ab7")
 			(effects
@@ -6511,7 +6513,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LL4148"
+		(property "Value" "1N4148W"
 			(at -0.75 -1.6326 90)
 			(layer "F.Fab")
 			(uuid "6253e5bc-d882-571e-b37f-d92400f9ba88")
@@ -6523,7 +6525,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/lcsc/2308231036_MDD-Microdiode-Electronics--LL4148_C435829.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6535,7 +6537,7 @@
 				)
 			)
 		)
-		(property "Description" "75V 500mW 1V@10mA 4ns 200mA LL-34  Switching Diode ROHS"
+		(property "Description" "Switching diode, 75V 150mA 4ns 400mW, SOD-123 (ST(Semtech) 1N4148W, LCSC C81598)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6559,7 +6561,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "MDD（Microdiode Electronics）"
+		(property "Manufacturer" "ST(Semtech)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6571,7 +6573,7 @@
 				)
 			)
 		)
-		(property "MPN" "LL4148"
+		(property "MPN" "1N4148W"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6606,186 +6608,218 @@
 		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.9 -0.8)
-			(end 0.9 -0.8)
+			(start -2.36 -1)
+			(end -2.36 1)
 			(stroke
-				(width 0.254)
+				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "bf72513b-6c45-57a5-b283-3cf82d0d7cd5")
 		)
 		(fp_line
-			(start -0.878 0.8)
-			(end 0.878 0.8)
+			(start -2.36 -1)
+			(end 1.65 -1)
 			(stroke
-				(width 0.254)
+				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "231b4c7b-20f9-545d-9eaa-eba7ac4d555e")
 		)
 		(fp_line
-			(start -0.609 0)
-			(end 0.686 0)
+			(start -2.36 1)
+			(end 1.65 1)
 			(stroke
-				(width 0.2)
+				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "84a5c13f-5207-56a5-949e-0bb4485f4c6a")
 		)
 		(fp_line
-			(start -0.228 -0.584)
-			(end -0.228 0.534)
+			(start -2.35 -1.15)
+			(end -2.35 1.15)
 			(stroke
-				(width 0.2)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "F.CrtYd")
 			(uuid "19e06ea7-1f8e-5cdf-85fd-c526bba9d9f4")
 		)
 		(fp_line
-			(start -0.127 0)
-			(end 0.356 -0.482)
+			(start -2.35 -1.15)
+			(end 2.35 -1.15)
 			(stroke
-				(width 0.2)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "F.CrtYd")
 			(uuid "a83fb83f-dad5-553b-aa9a-d596b69cf85d")
 		)
 		(fp_line
-			(start 0.356 -0.482)
-			(end 0.356 0.483)
+			(start 2.35 -1.15)
+			(end 2.35 1.15)
 			(stroke
-				(width 0.2)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "F.CrtYd")
 			(uuid "06c059c7-66cc-5ad4-b159-8eb5c080b785")
 		)
 		(fp_line
-			(start 0.356 0.483)
-			(end -0.101 0.026)
+			(start 2.35 1.15)
+			(end -2.35 1.15)
 			(stroke
-				(width 0.2)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "F.CrtYd")
 			(uuid "568620e3-2e66-58f0-9648-96ddd4f4ab9a")
 		)
 		(fp_line
-			(start -2.301 -0.927)
-			(end -2.301 0.927)
+			(start -1.4 -0.9)
+			(end 1.4 -0.9)
 			(stroke
-				(width 0.05)
+				(width 0.1)
 				(type solid)
 			)
-			(layer "F.CrtYd")
+			(layer "F.Fab")
 			(uuid "22782d3a-b9ab-5e6d-b790-6163ad1fe335")
 		)
 		(fp_line
-			(start -2.301 0.927)
-			(end 2.301 0.927)
+			(start -1.4 0.9)
+			(end -1.4 -0.9)
 			(stroke
-				(width 0.05)
+				(width 0.1)
 				(type solid)
 			)
-			(layer "F.CrtYd")
+			(layer "F.Fab")
 			(uuid "8bce0649-1280-5729-85a1-b078dd41d6c6")
 		)
 		(fp_line
-			(start 2.301 -0.927)
-			(end -2.301 -0.927)
+			(start -0.75 0)
+			(end -0.35 0)
 			(stroke
-				(width 0.05)
+				(width 0.1)
 				(type solid)
 			)
-			(layer "F.CrtYd")
+			(layer "F.Fab")
 			(uuid "a64694e8-52fb-5a8b-8503-e8827a0032c1")
 		)
 		(fp_line
-			(start 2.301 0.927)
-			(end 2.301 -0.927)
+			(start -0.35 0)
+			(end -0.35 -0.55)
 			(stroke
-				(width 0.05)
+				(width 0.1)
 				(type solid)
 			)
-			(layer "F.CrtYd")
+			(layer "F.Fab")
 			(uuid "461fd8df-7fb5-5145-8bb9-9862f3fe14b2")
 		)
-		(fp_arc
-			(start -1.716 0.75)
-			(mid -1.776 0.75)
-			(end -1.716 0.75)
+		(fp_line
+			(start -0.35 0)
+			(end -0.35 0.55)
 			(stroke
-				(width 0.06)
+				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "c286a26d-0fa3-55ab-b5fa-023e98d7fe36")
 		)
-		(fp_poly
-			(pts
-				(xy -1.365 0.096) (xy -2.025 0.096) (xy -2.025 -0.081) (xy -1.365 -0.081)
-			)
+		(fp_line
+			(start -0.35 0)
+			(end 0.25 -0.4)
 			(stroke
-				(width 0)
+				(width 0.1)
 				(type solid)
 			)
-			(fill yes)
 			(layer "F.Fab")
 			(uuid "c6535545-6d25-59c1-ada9-9d09b24650ab")
 		)
-		(fp_poly
-			(pts
-				(xy 1.604 0.335) (xy 1.604 -0.325) (xy 1.782 -0.325) (xy 1.782 0.335)
-			)
+		(fp_line
+			(start 0.25 -0.4)
+			(end 0.25 0.4)
 			(stroke
-				(width 0)
+				(width 0.1)
 				(type solid)
 			)
-			(fill yes)
 			(layer "F.Fab")
 			(uuid "fe6ad4bd-0953-5972-8cd7-15f75518da24")
 		)
-		(fp_poly
-			(pts
-				(xy 2.035 0.096) (xy 1.375 0.096) (xy 1.375 -0.081) (xy 2.035 -0.081)
-			)
+		(fp_line
+			(start 0.25 0)
+			(end 0.75 0)
 			(stroke
-				(width 0)
+				(width 0.1)
 				(type solid)
 			)
-			(fill yes)
 			(layer "F.Fab")
 			(uuid "566c017b-27c2-5056-981d-9e4b7e42b099")
 		)
-		(pad "1" smd rect
-			(at -1.7 0 270)
-			(size 1.1 1.7)
+		(fp_line
+			(start 0.25 0.4)
+			(end -0.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "54cf45e0-8e00-5d0c-9258-248e464defef")
+		)
+		(fp_line
+			(start 1.4 -0.9)
+			(end 1.4 0.9)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "de1506bc-fb15-5e2e-b82b-9f55aadaabe3")
+		)
+		(fp_line
+			(start 1.4 0.9)
+			(end -1.4 0.9)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d7bffb9f-dcba-554c-8906-5ad86a355bda")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -2 90)
+			(layer "F.Fab")
+			(uuid "1589371e-094c-520d-aaf8-0a09756fb0e5")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.1)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.65 0 90)
+			(size 0.9 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
 			(net "/EXT_TRIG")
 			(pinfunction "C_1")
 			(pintype "passive")
-			(solder_mask_margin 0.051)
-			(solder_paste_margin 0.051)
 			(uuid "378f4417-fb85-5b16-8a55-32a44b9e9f94")
 		)
-		(pad "2" smd rect
-			(at 1.7 0 270)
-			(size 1.1 1.7)
+		(pad "2" smd roundrect
+			(at 1.65 0 90)
+			(size 0.9 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
 			(net "/EXT_CHAIN")
 			(pinfunction "A_2")
 			(pintype "passive")
-			(solder_mask_margin 0.051)
-			(solder_paste_margin 0.051)
 			(uuid "5cb3a962-3c0c-5850-a1b8-89c6fe225a4e")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3d-models/LL_34_L3_5_W1_5_RD.stp"
+		(model "${KIPRJMOD}/3d-models/D_SOD-123.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6827,7 +6861,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6839,7 +6873,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6863,7 +6897,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6875,7 +6909,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7118,7 +7152,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/crxxxxa.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF8201TCE_C25924.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7130,7 +7164,7 @@
 				)
 			)
 		)
-		(property "Description" "RESISTOR AEC -Q200"
+		(property "Description" "Resistor, 8.2k 1% 1/16W 0402 (UNI-ROYAL 0402WGF8201TCE, LCSC C25924)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7154,7 +7188,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "BOURNS"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7166,7 +7200,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402AJW-822GLF"
+		(property "MPN" "0402WGF8201TCE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9177,7 +9211,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9189,7 +9223,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9213,7 +9247,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9225,7 +9259,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9362,7 +9396,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9374,7 +9408,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9398,7 +9432,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9410,7 +9444,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9547,7 +9581,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9559,7 +9593,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9583,7 +9617,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9595,7 +9629,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10187,7 +10221,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.passivecomponent.com/wp-content/uploads/datasheet/WTC_MLCC_General_Purpose.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10199,7 +10233,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 100nF X5R ±20% 0402  Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "Capacitor, 100nF 16V X7R 10% 0402 (Samsung CL05B104KO5NNNC, LCSC C1525)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10223,7 +10257,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "WALSIN"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10235,7 +10269,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402X104M160CT"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)

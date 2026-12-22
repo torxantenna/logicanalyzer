@@ -180,24 +180,6 @@
               "y_nm": "80777406"
             }
           }
-        },
-        {
-          "marker": {
-            "error_type": "DRCET_SILK_CLEARANCE",
-            "items": [
-              {
-                "value": "bf02a57f-d909-533e-841a-8379a7289ab7"
-              },
-              {
-                "value": "bf72513b-6c45-57a5-b283-3cf82d0d7cd5"
-              }
-            ],
-            "marker_type": "MT_DRC",
-            "position": {
-              "x_nm": "136034803",
-              "y_nm": "81024697"
-            }
-          }
         }
       ],
       "meta": {
