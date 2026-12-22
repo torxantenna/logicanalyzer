@@ -19,10 +19,18 @@ committed layout gives the same file, byte for byte apart from line endings, and
 
 ## Setup
 
-- KiCad 11 (checked with 11.0.0-rc1), with KiCad's standard footprint library, for
-  `MountingHole`. On Ubuntu that is `kicad` and `kicad-footprints` from the KiCad PPA
-  (`kicad-nightly` and `kicad-nightly-footprints` until 11.0 is released). The global
-  footprint library table must list `MountingHole`; a fresh KiCad install creates it.
+- A KiCad 11 nightly build, newer than 11.0.0-rc1 (checked with build 78e859cd82~194),
+  with KiCad's standard footprint library, for `MountingHole`. On Ubuntu that is
+  `kicad-nightly` and `kicad-nightly-footprints` from the KiCad nightly PPA
+  (`ppa:kicad/kicad-dev-nightly`). The global footprint library table must list
+  `MountingHole`; a fresh KiCad install creates it.
+
+  11.0.0-rc1 can't generate this board: it puts 53 footprint fields at the wrong angle,
+  among them the reference designators on the front silkscreen, so the generated board
+  differs from the committed one and `generate_board.py --check` fails. It still opens,
+  checks and saves the generated board unchanged. When KiCad 11.0 is released, run
+  `generate_board.py --check` with it to see whether the release can take the nightly's
+  place.
 - Python 3.9 or newer, with kicad-python built for the KiCad 11 API. The released
   kicad-python 0.9.x only has KiCad 10's API; use the nightly build:
 
@@ -315,6 +323,8 @@ the old meanders and are gone.
 
 Found while writing the generator, with KiCad 11.0.0-rc1:
 
+- Footprints created through the API get some of their fields at the wrong angle (see
+  [Setup](#setup)). Later nightly builds don't.
 - `UpdateBoardStackup` has no handler (its documentation says "not yet implemented"),
   and nothing sets layer user names, so these go into the board file directly.
 - `SetBoardPlotSettings` covers the format-independent options only: Gerber options

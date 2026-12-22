@@ -63,9 +63,11 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
 
 ## Generating the board
 
-`generator/generate_board.py` builds the board through the KiCad 11 API from the
-schematic, the footprint libraries and `generator/board_layout.json`, which holds the
-board setup, placement, tracks, vias, zones and drawings. The meanders on the data lines
+`generator/generate_board.py` builds the board through the KiCad 11 API, and needs a
+KiCad 11 nightly build: 11.0.0-rc1 generates some footprint text at the wrong angle. It
+builds the board from the schematic, the footprint libraries and
+`generator/board_layout.json`, which holds the board setup, placement, tracks, vias,
+zones and drawings. The meanders on the data lines
 are KiCad tuning patterns that KiCad draws to each net's target length; after changing
 one, run `generator/tune_patterns.py`. `generator/extract_layout.py`
 writes that file from a board. The committed `LogicAnalyzerV2.kicad_pcb` is the
