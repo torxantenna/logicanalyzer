@@ -284,6 +284,12 @@ lines; the image `generator/out/meanders_comparison.png` isn't committed):
 Every net has the length it had (as KiCad measures it), so the channel skew is
 unchanged.
 
+The meanders have since been changed in `board_layout.json`, so running the script again
+would not give the current ones. The `/DOUT` patterns have closer folds (0.27 mm between
+copper edges) and less amplitude, to let the ground pour in between them. `/DIN12` has
+wider folds, and the `/DIN8`, `/DOUT4` and `/DOUT8` patterns start 0.15 to 0.25 mm later,
+so that every fold keeps JLCPCB's 0.25 mm same-net spacing. The lengths are the same.
+
 KiCad counts a track that runs inside a pad of its net from where it leaves the pad.
 Its tuner doesn't, so a meander starting inside a pad comes out short by KiCad's own
 DRC; DIN8, which starts inside J2's pad, was 146 µm short. The generator and
