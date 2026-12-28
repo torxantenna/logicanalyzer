@@ -39,13 +39,24 @@ originally chosen G-Switch SK-13D01-G030, which uses the same footprint.
 `output/BOM_JLCPCB.csv` and `output/CPL.csv` are set up for JLCPCB's cheapest assembly,
 Economic PCBA, top side only:
 
-- C1–C12 (C1525), D1 (C81598) and R1 (C25741) are Basic parts. R2 (C25924) is a
-  Preferred Extended part, which has no loading fee on Economic PCBA. The level shifters
-  U1–U6 (C2938871) are the only parts with an Extended loading fee.
+- C1–C12 (C49678), D1 (C81598) and R1 (C149504) are Basic parts. The level shifters
+  U1–U6 (C2938871) are Extended parts, which have a loading fee. Check R2 (C17828) in
+  JLCPCB's parts library before ordering: its class wasn't confirmed.
 - The Pico (U7) and the through-hole parts (J1, J2, J3, S1) are left out of both files and
   soldered by hand. JLCPCB only assembles the Pico with Standard PCBA.
 - `output/Gerber_Files.zip` leaves out In1 and In2. They have no tracks or zones, only the
   pads of vias and through-hole parts, so the board can be made with 2 layers.
+
+## Assembling by hand
+
+C1–C12, R1 and R2 are 0805, on KiCad's hand-soldering footprints, whose longer pads leave
+room for the iron. The hardest parts are the level shifters U1–U6 (TSSOP-14, 0.65 mm
+pitch).
+
+- Solder the shifters first, while the space around them is empty, then the 0805 parts
+  and D1, then the through-hole parts and the Pico.
+- Pin 1 of each shifter is at the dot, at the notched end. D1's band goes at the closed end of
+  its outline. C1–C12, R1 and R2 can go in either way round.
 
 ## Design rules
 
